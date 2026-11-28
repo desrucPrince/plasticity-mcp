@@ -393,7 +393,7 @@ test("the compact tool list adds the recipe, check and set tools", async () => {
   for (const name of [
     "plasticity_create_rib", "plasticity_create_screw_boss_pattern", "plasticity_create_connector_opening",
     "plasticity_create_through_hole_pattern", "plasticity_create_countersink_pattern", "plasticity_check_interference",
-    "plasticity_measure_parallel_planar_face_clearance", "plasticity_set_driving_distance",
+    "plasticity_measure_body_clearance", "plasticity_measure_parallel_planar_face_clearance", "plasticity_set_driving_distance",
   ]) assert.ok(names.has(name), name);
   await close();
 });

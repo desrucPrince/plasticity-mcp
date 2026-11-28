@@ -46,6 +46,7 @@ const compactTools = new Set([
   "plasticity_create_through_hole_pattern",
   "plasticity_create_countersink_pattern",
   "plasticity_check_interference",
+  "plasticity_measure_body_clearance",
   "plasticity_measure_parallel_planar_face_clearance",
   "plasticity_set_driving_distance",
   // Bracket recipe and mate helpers for multi-part work.

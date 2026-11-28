@@ -48,6 +48,7 @@ import {
   type BodyInterferenceEvidence,
   type BodyInterferencePair,
 } from "./interference.ts";
+import { measureBodyClearance, type BodyClearanceEvidence } from "./body-clearance-measure.ts";
 import {
   measureSolidProperties,
   type SolidPropertiesEvidence,
@@ -4115,6 +4116,10 @@ export class PlasticityOperations {
 
   async checkInterference(pairs: BodyInterferencePair[], revision: string): Promise<BodyInterferenceEvidence> {
     return await checkBodyInterference(this.runtime, pairs, revision, this.datumRegistry.sessionId);
+  }
+
+  async measureBodyClearance(pairs: BodyInterferencePair[], revision: string, minimumClearanceMm?: number): Promise<BodyClearanceEvidence> {
+    return await measureBodyClearance(this.runtime, pairs, revision, this.datumRegistry.sessionId, minimumClearanceMm === undefined ? {} : { minimumClearanceMm }, () => this.state());
   }
 
   async measureSolidProperties(ids: number[], revision: string): Promise<SolidPropertiesEvidence> {

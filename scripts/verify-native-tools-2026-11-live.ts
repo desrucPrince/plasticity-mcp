@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Live acceptance for the 2026-11 tool changes: overwrite on the file-writing tools, long undo and redo, the overlap
-// volume of plasticity_check_interference, and the absence of a whole-body clearance tool.
+// volume of plasticity_check_interference, and the whole-body clearance tool for flat-faced solids (its own live proof is accept:native-body-clearance).
 //
 // Every case builds its own bodies in an isolated, empty test document, reads the results back independently
 // (files from disk, plasticity_status for the revision and the Undo and Redo depths) and restores the document by Undo
@@ -54,7 +54,7 @@ Cases: overwrite (STEP, STL and screenshot: refused by default, replaced with ov
 symbolic link refused, a failed call leaves the old file as it was); history (${HISTORY_MOVES} moves, all undone by one
 plasticity_undo call and restored by one plasticity_redo call); overlap (overlap volumes from kernel mass properties against analytic values,
 zero volume for bodies that touch, in both body orders, with the revision and the Undo and Redo depths unchanged by every
-call); clearance (no whole-body clearance tool is registered). The document must be empty at the start (an isolated
+call); clearance (the whole-body clearance tool is registered read-only). The document must be empty at the start (an isolated
 instance, npm run start:plasticity-isolated). The script restores the Undo depth and the body list and writes
 evidence.json to the new output directory.`;
 
@@ -303,7 +303,8 @@ async function caseOverlap(live: Live): Promise<void> {
 // ---------- case: clearance ----------
 async function caseClearance(live: Live): Promise<void> {
   const tools = (await live.client.listTools()).tools.map((tool) => tool.name);
-  live.check("clearance", "no plasticity_measure_body_clearance is registered (the kernel exposes no exact distance between two solids: discovery/tools-2026-11/FINDINGS.md)", !tools.includes("plasticity_measure_body_clearance"));
+  const bodyClearance = (await live.client.listTools()).tools.find((item) => item.name === "plasticity_measure_body_clearance");
+  live.check("clearance", "plasticity_measure_body_clearance is registered read-only (flat-faced solids, computed from the B-Rep: the kernel exposes no distance between two solids, discovery/tools-2026-11/FINDINGS.md)", bodyClearance?.annotations?.readOnlyHint === true);
   live.check("clearance", "the exact face-pair clearance tools are still there", tools.includes("plasticity_measure_parallel_planar_face_clearance") && tools.includes("plasticity_measure_nonparallel_planar_polygon_clearance"));
 }
 
