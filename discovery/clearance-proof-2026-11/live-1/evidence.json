@@ -1,0 +1,3530 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-28T16:18:42.647Z",
+  "targetId": "CF99F67737FA1E9960498714D2121BC5",
+  "options": {
+    "scenes": 3,
+    "bodies": 40,
+    "seed": 1
+  },
+  "tolerancesMm": {
+    "distance": 1e-7,
+    "kernel": 0.00002
+  },
+  "scenes": [
+    {
+      "summary": {
+        "name": "designed fits",
+        "bodies": 36,
+        "pairs": 24,
+        "clear": 12,
+        "touching": 6,
+        "interfering": 6,
+        "unresolved": 0,
+        "unsupported": 0,
+        "nearThreshold": 0,
+        "maxDistanceErrorMm": 6.822320486321587e-14,
+        "maxWitnessErrorMm": 7.105427357601002e-14,
+        "vertexBoundChecks": 272,
+        "minVertexBoundSlackMm": -7.105427357601002e-14,
+        "smallestGapMm": 0.05,
+        "largestGapMm": 0.3,
+        "placementErrorMm": 2.2920239421060737e-13,
+        "closestPairKinds": {
+          "edge-edge": 7,
+          "face-vertex": 8,
+          "vertex-face": 5,
+          "face-through-edge": 2,
+          "edge-through-face": 2
+        },
+        "seconds": 21.33
+      },
+      "pairs": [
+        {
+          "first": "frame",
+          "second": "peg",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.2
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.19999999999998863,
+            "surfaceDistanceMm": 0.19999999999998863,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "frame rotated",
+          "second": "peg rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.2
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.1999999999999862,
+            "surfaceDistanceMm": 0.1999999999999862,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "pocketed",
+          "second": "insert",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.15
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.14999999999997726,
+            "surfaceDistanceMm": 0.14999999999997726,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "pocketed rotated",
+          "second": "insert rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.15
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.14999999999994995,
+            "surfaceDistanceMm": 0.14999999999994995,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "comb A",
+          "second": "comb B",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.25
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.25,
+            "surfaceDistanceMm": 0.25,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "comb A rotated",
+          "second": "comb B rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.25
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.24999999999998487,
+            "surfaceDistanceMm": 0.24999999999998487,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base",
+          "second": "on face",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-vertex",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base",
+          "second": "on edge",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-vertex",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base",
+          "second": "on corner",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "vertex-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base rotated",
+          "second": "on face rotated",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base rotated",
+          "second": "on edge rotated",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "base rotated",
+          "second": "on corner rotated",
+          "exact": {
+            "relation": "touching",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "touching",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-no-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "solid",
+          "second": "cuts in",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 119.99999999999956
+          }
+        },
+        {
+          "first": "solid",
+          "second": "inside",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 5,
+            "kind": "face-vertex",
+            "reasons": [
+              "second-inside-first",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 60.00000000000234
+          }
+        },
+        {
+          "first": "inside too",
+          "second": "solid",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 3,
+            "kind": "vertex-face",
+            "reasons": [
+              "first-inside-second",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 59.99999999999789
+          }
+        },
+        {
+          "first": "solid rotated",
+          "second": "cuts in rotated",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 120.00000000000232
+          }
+        },
+        {
+          "first": "solid rotated",
+          "second": "inside rotated",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 4.999999999999957,
+            "kind": "face-vertex",
+            "reasons": [
+              "second-inside-first",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 60.000000000000696
+          }
+        },
+        {
+          "first": "inside too rotated",
+          "second": "solid rotated",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 2.999999999999829,
+            "kind": "vertex-face",
+            "reasons": [
+              "first-inside-second",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 59.99999999999993
+          }
+        },
+        {
+          "first": "datum",
+          "second": "face gap",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.05
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.049999999999954525,
+            "surfaceDistanceMm": 0.049999999999954525,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "datum",
+          "second": "edge gap",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.25
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.2500000000000682,
+            "surfaceDistanceMm": 0.2500000000000682,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "datum",
+          "second": "corner gap",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.3
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.3000000000000374,
+            "surfaceDistanceMm": 0.3000000000000374,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "datum rotated",
+          "second": "face gap rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.05
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.049999999999954525,
+            "surfaceDistanceMm": 0.049999999999954525,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "datum rotated",
+          "second": "edge gap rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.25
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.25000000000004546,
+            "surfaceDistanceMm": 0.25000000000004546,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "datum rotated",
+          "second": "corner gap rotated",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.3
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.2999999999999427,
+            "surfaceDistanceMm": 0.2999999999999427,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 1",
+        "bodies": 40,
+        "pairs": 780,
+        "clear": 750,
+        "touching": 0,
+        "interfering": 30,
+        "unresolved": 0,
+        "unsupported": 0,
+        "nearThreshold": 0,
+        "maxDistanceErrorMm": 2.4868995751603507e-14,
+        "maxWitnessErrorMm": 2.842170943040401e-14,
+        "vertexBoundChecks": 22804,
+        "minVertexBoundSlackMm": -1.4210854715202004e-14,
+        "smallestGapMm": 0.160274892639069,
+        "largestGapMm": 77.88836672294666,
+        "placementErrorMm": 2.1316282072803006e-14,
+        "closestPairKinds": {
+          "edge-edge": 680,
+          "face-vertex": 33,
+          "edge-through-face": 30,
+          "vertex-face": 37
+        },
+        "seconds": 152.469
+      },
+      "pairs": [
+        {
+          "first": "s1 box 1",
+          "second": "s1 comb 35",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 10.612360549600751
+          }
+        },
+        {
+          "first": "s1 L 2",
+          "second": "s1 pocket 40",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.1028571428571428
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.1028571428571405,
+            "surfaceDistanceMm": 1.1028571428571405,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 plus 26",
+          "second": "s1 T 3",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 97.87499999999991
+          }
+        },
+        {
+          "first": "s1 pocket 4",
+          "second": "s1 frame 6",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 156.83545768291515
+          }
+        },
+        {
+          "first": "s1 pocket 4",
+          "second": "s1 plus 26",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.3023809523809524
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.302380952380953,
+            "surfaceDistanceMm": 1.302380952380953,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 pocket 27",
+          "second": "s1 pocket 4",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 315.45074409151283
+          }
+        },
+        {
+          "first": "s1 steps 12",
+          "second": "s1 pocket 5",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 119.35322683521373
+          }
+        },
+        {
+          "first": "s1 pocket 5",
+          "second": "s1 Z 17",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 16.53228118554568
+          }
+        },
+        {
+          "first": "s1 box 20",
+          "second": "s1 pocket 5",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.2574696545284781
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.2574696545284719,
+            "surfaceDistanceMm": 0.2574696545284719,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 pocket 5",
+          "second": "s1 pocket 21",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 19.777128300891274
+          }
+        },
+        {
+          "first": "s1 steps 30",
+          "second": "s1 pocket 5",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 600.942834791439
+          }
+        },
+        {
+          "first": "s1 comb 38",
+          "second": "s1 pocket 5",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.160274892639069
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.16027489263907546,
+            "surfaceDistanceMm": 0.16027489263907546,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 pocket 5",
+          "second": "s1 comb 39",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 272.51073886337497
+          }
+        },
+        {
+          "first": "s1 frame 6",
+          "second": "s1 Z 16",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.0147978336320551
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.0147978336320636,
+            "surfaceDistanceMm": 1.0147978336320636,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 pocket 27",
+          "second": "s1 frame 6",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.8499767221362399
+          }
+        },
+        {
+          "first": "s1 plus 26",
+          "second": "s1 T 7",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.6946221994724903
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.6946221994724913,
+            "surfaceDistanceMm": 0.6946221994724913,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 frame 8",
+          "second": "s1 frame 28",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.1613744097998049
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.161374409799796,
+            "surfaceDistanceMm": 1.161374409799796,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 Z 9",
+          "second": "s1 L 11",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 54.176143654920054
+          }
+        },
+        {
+          "first": "s1 box 22",
+          "second": "s1 Z 9",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 26.292413835978167
+          }
+        },
+        {
+          "first": "s1 comb 35",
+          "second": "s1 steps 10",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 150.45164699631368
+          }
+        },
+        {
+          "first": "s1 box 22",
+          "second": "s1 L 11",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 600.2487894880172
+          }
+        },
+        {
+          "first": "s1 steps 12",
+          "second": "s1 box 20",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 1.3632342289408999
+          }
+        },
+        {
+          "first": "s1 steps 12",
+          "second": "s1 steps 30",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 508.9693847365501
+          }
+        },
+        {
+          "first": "s1 Z 32",
+          "second": "s1 box 13",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 9.480359286339056
+          }
+        },
+        {
+          "first": "s1 pocket 40",
+          "second": "s1 box 13",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 324.2263892901913
+          }
+        },
+        {
+          "first": "s1 box 18",
+          "second": "s1 Z 17",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 24.011183365098642
+          }
+        },
+        {
+          "first": "s1 box 20",
+          "second": "s1 Z 17",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 361.08694143116963
+          }
+        },
+        {
+          "first": "s1 comb 38",
+          "second": "s1 Z 17",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 627.1917556642824
+          }
+        },
+        {
+          "first": "s1 box 18",
+          "second": "s1 box 20",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 11.040049369384048
+          }
+        },
+        {
+          "first": "s1 box 18",
+          "second": "s1 comb 38",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 63.8199354012932
+          }
+        },
+        {
+          "first": "s1 frame 19",
+          "second": "s1 comb 35",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.5153846153846153
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.515384615384612,
+            "surfaceDistanceMm": 0.515384615384612,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 L 29",
+          "second": "s1 box 20",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.9453706972523069
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.9453706972522999,
+            "surfaceDistanceMm": 0.9453706972522999,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s1 box 20",
+          "second": "s1 comb 38",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 107.39152103997216
+          }
+        },
+        {
+          "first": "s1 frame 28",
+          "second": "s1 pocket 21",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.05347767857143053
+          }
+        },
+        {
+          "first": "s1 steps 30",
+          "second": "s1 pocket 27",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 36.803769598206515
+          }
+        },
+        {
+          "first": "s1 L 29",
+          "second": "s1 frame 28",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 127.03313805552087
+          }
+        },
+        {
+          "first": "s1 frame 28",
+          "second": "s1 L 36",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 168.1145311475763
+          }
+        },
+        {
+          "first": "s1 comb 39",
+          "second": "s1 steps 30",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 12.364426590288053
+          }
+        },
+        {
+          "first": "s1 Z 32",
+          "second": "s1 L 36",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 4.298041864055831
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 2",
+        "bodies": 40,
+        "pairs": 780,
+        "clear": 740,
+        "touching": 0,
+        "interfering": 40,
+        "unresolved": 0,
+        "unsupported": 0,
+        "nearThreshold": 0,
+        "maxDistanceErrorMm": 2.1316282072803006e-14,
+        "maxWitnessErrorMm": 2.842170943040401e-14,
+        "vertexBoundChecks": 23660,
+        "minVertexBoundSlackMm": -2.842170943040401e-14,
+        "smallestGapMm": 0.08872064990297392,
+        "largestGapMm": 79.67233435810053,
+        "placementErrorMm": 2.234611717961088e-14,
+        "closestPairKinds": {
+          "edge-edge": 669,
+          "edge-through-face": 38,
+          "vertex-face": 33,
+          "face-vertex": 38,
+          "face-through-edge": 2
+        },
+        "seconds": 139.447
+      },
+      "pairs": [
+        {
+          "first": "s2 frame 1",
+          "second": "s2 U 5",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.06841082499151714
+          }
+        },
+        {
+          "first": "s2 L 14",
+          "second": "s2 frame 1",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 224.10455593733158
+          }
+        },
+        {
+          "first": "s2 frame 1",
+          "second": "s2 box 15",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 298.0080979588357
+          }
+        },
+        {
+          "first": "s2 comb 18",
+          "second": "s2 frame 1",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 43.025050304056144
+          }
+        },
+        {
+          "first": "s2 frame 1",
+          "second": "s2 box 33",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.3491902834008097
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.34919028340080016,
+            "surfaceDistanceMm": 0.34919028340080016,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 pocket 3",
+          "second": "s2 plus 2",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 95.40992079207538
+          }
+        },
+        {
+          "first": "s2 pocket 3",
+          "second": "s2 Z 29",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.2800448459350935
+          }
+        },
+        {
+          "first": "s2 pocket 23",
+          "second": "s2 pocket 4",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 232.8760839595694
+          }
+        },
+        {
+          "first": "s2 frame 25",
+          "second": "s2 pocket 4",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.5699587188353825
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.569958718835388,
+            "surfaceDistanceMm": 0.569958718835388,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 pocket 4",
+          "second": "s2 comb 30",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.08
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.0799999999999954,
+            "surfaceDistanceMm": 1.0799999999999954,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 pocket 4",
+          "second": "s2 U 32",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.10985000000000504
+          }
+        },
+        {
+          "first": "s2 L 14",
+          "second": "s2 U 5",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 3.278966496507697
+          }
+        },
+        {
+          "first": "s2 U 5",
+          "second": "s2 box 15",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.033899160473508876
+          }
+        },
+        {
+          "first": "s2 L 13",
+          "second": "s2 comb 6",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 5.653682605912938
+          }
+        },
+        {
+          "first": "s2 U 39",
+          "second": "s2 comb 6",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 99.61566145833328
+          }
+        },
+        {
+          "first": "s2 steps 7",
+          "second": "s2 pocket 23",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.025933327569782543
+          }
+        },
+        {
+          "first": "s2 comb 30",
+          "second": "s2 steps 7",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.35
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.34999999999998,
+            "surfaceDistanceMm": 1.34999999999998,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 U 10",
+          "second": "s2 frame 36",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 8.924835917114503
+          }
+        },
+        {
+          "first": "s2 comb 11",
+          "second": "s2 steps 37",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 17.931153985602705
+          }
+        },
+        {
+          "first": "s2 L 13",
+          "second": "s2 box 15",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 6.199201098009054
+          }
+        },
+        {
+          "first": "s2 comb 18",
+          "second": "s2 L 13",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 56.246261927221724
+          }
+        },
+        {
+          "first": "s2 L 13",
+          "second": "s2 comb 27",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 143.11361840338014
+          }
+        },
+        {
+          "first": "s2 L 13",
+          "second": "s2 Z 31",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 6.3477896717182345
+          }
+        },
+        {
+          "first": "s2 box 15",
+          "second": "s2 L 14",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 123.3005056519808
+          }
+        },
+        {
+          "first": "s2 L 14",
+          "second": "s2 comb 18",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 252.752946738988
+          }
+        },
+        {
+          "first": "s2 comb 27",
+          "second": "s2 L 14",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 19.63640376172264
+          }
+        },
+        {
+          "first": "s2 Z 31",
+          "second": "s2 L 14",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 121.23456736954118
+          }
+        },
+        {
+          "first": "s2 box 33",
+          "second": "s2 L 14",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 66.57266301785624
+          }
+        },
+        {
+          "first": "s2 comb 18",
+          "second": "s2 box 15",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 879.359715448977
+          }
+        },
+        {
+          "first": "s2 box 15",
+          "second": "s2 comb 27",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 249.9251166172512
+          }
+        },
+        {
+          "first": "s2 box 15",
+          "second": "s2 Z 31",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 106.37237499999988
+          }
+        },
+        {
+          "first": "s2 box 33",
+          "second": "s2 box 16",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.17381365341592062
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.1738136534159205,
+            "surfaceDistanceMm": 0.1738136534159205,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 plus 17",
+          "second": "s2 steps 35",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 173.14473251854778
+          }
+        },
+        {
+          "first": "s2 comb 27",
+          "second": "s2 comb 18",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 754.6801489768652
+          }
+        },
+        {
+          "first": "s2 Z 31",
+          "second": "s2 comb 18",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 315.0516038170333
+          }
+        },
+        {
+          "first": "s2 box 20",
+          "second": "s2 L 26",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 10.642369646990833
+          }
+        },
+        {
+          "first": "s2 frame 36",
+          "second": "s2 frame 21",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 209.73274947070186
+          }
+        },
+        {
+          "first": "s2 comb 30",
+          "second": "s2 pocket 23",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 319.26084334731263
+          }
+        },
+        {
+          "first": "s2 U 32",
+          "second": "s2 pocket 23",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 143.05195445243186
+          }
+        },
+        {
+          "first": "s2 Z 38",
+          "second": "s2 pocket 23",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.08872064990297392
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.08872064990297722,
+            "surfaceDistanceMm": 0.08872064990297722,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s2 frame 25",
+          "second": "s2 Z 29",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 53.2936197928388
+          }
+        },
+        {
+          "first": "s2 Z 38",
+          "second": "s2 frame 25",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 118.76300966729454
+          }
+        },
+        {
+          "first": "s2 comb 27",
+          "second": "s2 Z 31",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 242.653971686682
+          }
+        },
+        {
+          "first": "s2 U 39",
+          "second": "s2 frame 28",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 149.5811568953956
+          }
+        },
+        {
+          "first": "s2 comb 30",
+          "second": "s2 U 32",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 133.35131250000026
+          }
+        },
+        {
+          "first": "s2 steps 37",
+          "second": "s2 frame 36",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 5.624543489583388
+          }
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 3",
+        "bodies": 40,
+        "pairs": 780,
+        "clear": 745,
+        "touching": 0,
+        "interfering": 35,
+        "unresolved": 0,
+        "unsupported": 0,
+        "nearThreshold": 0,
+        "maxDistanceErrorMm": 2.4868995751603507e-14,
+        "maxWitnessErrorMm": 2.842170943040401e-14,
+        "vertexBoundChecks": 24912,
+        "minVertexBoundSlackMm": -2.1316282072803006e-14,
+        "smallestGapMm": 0.21771199503705618,
+        "largestGapMm": 76.60535246164719,
+        "placementErrorMm": 2.935023183045314e-14,
+        "closestPairKinds": {
+          "edge-edge": 669,
+          "vertex-face": 47,
+          "edge-through-face": 33,
+          "face-vertex": 29,
+          "face-through-edge": 2
+        },
+        "seconds": 365.486
+      },
+      "pairs": [
+        {
+          "first": "s3 U 30",
+          "second": "s3 steps 1",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 89.67889205898244
+          }
+        },
+        {
+          "first": "s3 box 32",
+          "second": "s3 steps 1",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.5545448584199478
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.5545448584199503,
+            "surfaceDistanceMm": 0.5545448584199503,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 steps 1",
+          "second": "s3 comb 37",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.7066666666666668
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.7066666666666594,
+            "surfaceDistanceMm": 1.7066666666666594,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 T 38",
+          "second": "s3 steps 1",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 11.535411563865518
+          }
+        },
+        {
+          "first": "s3 U 2",
+          "second": "s3 frame 4",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.9666209846880225
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.9666209846880056,
+            "surfaceDistanceMm": 1.9666209846880056,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 Z 3",
+          "second": "s3 plus 13",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 14.698857979206073
+          }
+        },
+        {
+          "first": "s3 frame 4",
+          "second": "s3 pocket 6",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 71.08512841666631
+          }
+        },
+        {
+          "first": "s3 frame 4",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 367.9057562414968
+          }
+        },
+        {
+          "first": "s3 frame 4",
+          "second": "s3 T 10",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 57.51162610828873
+          }
+        },
+        {
+          "first": "s3 frame 4",
+          "second": "s3 Z 22",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 107.89781404931955
+          }
+        },
+        {
+          "first": "s3 frame 4",
+          "second": "s3 Z 28",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 375.55812791124447
+          }
+        },
+        {
+          "first": "s3 Z 29",
+          "second": "s3 frame 4",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.6627021868903928
+          }
+        },
+        {
+          "first": "s3 pocket 35",
+          "second": "s3 frame 4",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.21771199503705618
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.21771199503704874,
+            "surfaceDistanceMm": 0.21771199503704874,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 box 5",
+          "second": "s3 U 9",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.9051531079751602
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.9051531079751494,
+            "surfaceDistanceMm": 1.9051531079751494,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 pocket 14",
+          "second": "s3 box 5",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 1.0192220309377533
+          }
+        },
+        {
+          "first": "s3 box 5",
+          "second": "s3 steps 33",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 352.2205106831889
+          }
+        },
+        {
+          "first": "s3 pocket 6",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 1.5049999999999983
+          }
+        },
+        {
+          "first": "s3 pocket 6",
+          "second": "s3 T 10",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "face-through-edge",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.6510416666666765
+          }
+        },
+        {
+          "first": "s3 pocket 6",
+          "second": "s3 frame 16",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 267.20047960069445
+          }
+        },
+        {
+          "first": "s3 pocket 6",
+          "second": "s3 T 34",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.6081118318204309
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.6081118318204355,
+            "surfaceDistanceMm": 0.6081118318204355,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 pocket 6",
+          "second": "s3 T 40",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.0673898011758969
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.0673898011758933,
+            "surfaceDistanceMm": 1.0673898011758933,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 frame 24",
+          "second": "s3 U 7",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 26.046828922132395
+          }
+        },
+        {
+          "first": "s3 U 7",
+          "second": "s3 plus 39",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.6638119204085537
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.6638119204085546,
+            "surfaceDistanceMm": 1.6638119204085546,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 plus 13",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.9416487838947598
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.9416487838947596,
+            "surfaceDistanceMm": 1.9416487838947596,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 Z 29",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 217.2795693480874
+          }
+        },
+        {
+          "first": "s3 U 31",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 9.652499999999874
+          }
+        },
+        {
+          "first": "s3 pocket 35",
+          "second": "s3 frame 8",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 38.0346833333337
+          }
+        },
+        {
+          "first": "s3 pocket 14",
+          "second": "s3 U 9",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 27.133874828558785
+          }
+        },
+        {
+          "first": "s3 T 10",
+          "second": "s3 Z 22",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 34.627312499999896
+          }
+        },
+        {
+          "first": "s3 T 10",
+          "second": "s3 Z 28",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 6.547823339262512
+          }
+        },
+        {
+          "first": "s3 U 11",
+          "second": "s3 steps 21",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.75
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.7500000000000142,
+            "surfaceDistanceMm": 0.7500000000000142,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 U 12",
+          "second": "s3 frame 16",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 0.07104425672033092
+          }
+        },
+        {
+          "first": "s3 U 12",
+          "second": "s3 U 18",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 43.00321902221909
+          }
+        },
+        {
+          "first": "s3 steps 27",
+          "second": "s3 U 12",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.8465915609168257
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.8465915609168257,
+            "surfaceDistanceMm": 1.8465915609168257,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 U 12",
+          "second": "s3 T 40",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 2.435725882025798
+          }
+        },
+        {
+          "first": "s3 frame 16",
+          "second": "s3 plus 13",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 57.067985677083314
+          }
+        },
+        {
+          "first": "s3 T 40",
+          "second": "s3 plus 13",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.7111111111111112
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.7111111111111121,
+            "surfaceDistanceMm": 1.7111111111111121,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 comb 25",
+          "second": "s3 pocket 14",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.5304627733258193
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.5304627733258135,
+            "surfaceDistanceMm": 0.5304627733258135,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 steps 33",
+          "second": "s3 pocket 14",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 50.67706539980541
+          }
+        },
+        {
+          "first": "s3 steps 27",
+          "second": "s3 frame 16",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 115.166889794411
+          }
+        },
+        {
+          "first": "s3 frame 16",
+          "second": "s3 T 40",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 117.05779277639964
+          }
+        },
+        {
+          "first": "s3 plus 17",
+          "second": "s3 pocket 19",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 373.306498894581
+          }
+        },
+        {
+          "first": "s3 frame 24",
+          "second": "s3 pocket 19",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.6431200363641403
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.6431200363641334,
+            "surfaceDistanceMm": 1.6431200363641334,
+            "kind": "edge-edge",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 comb 25",
+          "second": "s3 plus 20",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 494.27136071952765
+          }
+        },
+        {
+          "first": "s3 comb 37",
+          "second": "s3 Z 22",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 0.26666666666666666
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 0.2666666666666728,
+            "surfaceDistanceMm": 0.2666666666666728,
+            "kind": "vertex-face",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 T 34",
+          "second": "s3 T 23",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 111.00539007282062
+          }
+        },
+        {
+          "first": "s3 box 32",
+          "second": "s3 comb 25",
+          "exact": {
+            "relation": "clear",
+            "distanceMm": 1.9869955740692529
+          },
+          "tool": {
+            "status": "clear",
+            "minimumDistanceMm": 1.9869955740692558,
+            "surfaceDistanceMm": 1.9869955740692558,
+            "kind": "face-vertex",
+            "reasons": []
+          },
+          "kernel": {
+            "status": "no-volumetric-interference",
+            "overlapVolumeMm3": 0
+          }
+        },
+        {
+          "first": "s3 pocket 35",
+          "second": "s3 L 26",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 5.9963123955721835
+          }
+        },
+        {
+          "first": "s3 T 40",
+          "second": "s3 steps 27",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 276.0330916154391
+          }
+        },
+        {
+          "first": "s3 Z 29",
+          "second": "s3 pocket 35",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 175.23269668132755
+          }
+        },
+        {
+          "first": "s3 U 30",
+          "second": "s3 T 38",
+          "exact": {
+            "relation": "interfering",
+            "distanceMm": 0
+          },
+          "tool": {
+            "status": "interfering",
+            "minimumDistanceMm": 0,
+            "surfaceDistanceMm": 0,
+            "kind": "edge-through-face",
+            "reasons": [
+              "boundaries-in-contact",
+              "kernel-found-shared-volume"
+            ]
+          },
+          "kernel": {
+            "status": "interfere",
+            "overlapVolumeMm3": 628.6590783137787
+          }
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "mutations": 778,
+  "completedAt": "2026-11-28T16:30:09.638Z",
+  "ok": true
+}

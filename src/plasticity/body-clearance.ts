@@ -139,7 +139,7 @@ export function prepareClearanceBody(input: ClearanceBodyInput, label: string): 
     const facePoints = [...degree.keys()].map((vertex) => points[vertex]!);
     const origin: Vector3 = [0, 0, 0];
     for (const point of facePoints) for (let axis = 0; axis < 3; axis += 1) origin[axis] = origin[axis]! + point[axis]! / facePoints.length;
-    const fitted = fitNormal(facePoints);
+    const fitted = fitNormal(face.edges.map((edgeIndex) => subtract(points[edgeEnd[edgeIndex]!]!, points[edgeStart[edgeIndex]!]!)));
     if (!fitted) fail("degenerate-face", `face ${face.id} has no area`);
     let normal = fitted!;
     if (face.normal) {
@@ -504,26 +504,28 @@ function ratioToNumber(numerator: bigint, denominator: bigint): number {
   return value;
 }
 
-/** A unit normal of a planar point set from its widest triangle, or null when the points are collinear. */
-function fitNormal(points: Vector3[]): Vector3 | null {
-  const first = points[0]!;
-  let far = first;
-  let farDistance = 0;
-  for (const point of points) {
-    const candidate = distance(point, first);
-    if (candidate > farDistance) { farDistance = candidate; far = point; }
+/**
+ * A unit normal of a planar face from two of its edges: the longest one and the one most across it. Each edge vector
+ * is the difference of two neighbouring vertices, so a long thin face keeps its short direction to full precision
+ * (two far corners of such a face are nearly in line and their cross product loses it). Null when all edges are parallel.
+ */
+function fitNormal(edgeVectors: Vector3[]): Vector3 | null {
+  let longest: Vector3 | null = null;
+  let longestLength = 0;
+  for (const vector of edgeVectors) {
+    const length = Math.hypot(...vector);
+    if (length > longestLength) { longestLength = length; longest = vector; }
   }
-  if (!(farDistance > 0)) return null;
-  const axis = subtract(far, first);
-  let widest: Vector3 | null = null;
-  let widestArea = 0;
-  for (const point of points) {
-    const candidate = cross(axis, subtract(point, first));
-    const area = Math.hypot(...candidate);
-    if (area > widestArea) { widestArea = area; widest = candidate; }
+  if (!longest) return null;
+  const along = scale(longest, 1 / longestLength);
+  let normal: Vector3 | null = null;
+  let widest = 0;
+  for (const vector of edgeVectors) {
+    const candidate = cross(along, scale(vector, 1 / Math.hypot(...vector)));
+    const sine = Math.hypot(...candidate);
+    if (sine > widest) { widest = sine; normal = candidate; }
   }
-  if (!widest || !(widestArea > 1e-12 * farDistance * farDistance)) return null;
-  return scale(widest, 1 / widestArea);
+  return normal && widest > 1e-9 ? scale(normal, 1 / widest) : null;
 }
 
 function boxPointDistanceSquared(min: Vector3, max: Vector3, point: Vector3): number {

@@ -1543,7 +1543,8 @@ outlines, holes, and multiple nested or disjoint loops are supported. It
 limits each face to 512 boundary vertices and 4,096 exact decomposition
 triangles, and rejects parallel faces, arcs, and self-intersecting or touching
 contours.
-Neither face tool checks whole-body clearance or collision.
+Neither face tool checks whole-body clearance or collision; for Solids with
+flat faces and straight edges `plasticity_measure_body_clearance` does.
 `plasticity_measure_linear_edges` reports the angle
 and shortest distance between the infinite supporting lines; returned edge
 lengths still describe the bounded edges. Topology bounds remain viewport
@@ -4819,18 +4820,68 @@ Known limit: all pairs of one `plasticity_check_interference` call share one
 10 s request, and a pair that does not interfere costs two intersections and
 two clash tests. Split a long pair list of heavy bodies across calls.
 
-### No whole-body clearance tool
+### `plasticity_measure_body_clearance`: whole bodies with flat faces
 
-There is no `plasticity_measure_body_clearance`. Plasticity 26.1.3 exposes no
-minimum distance between two solids to its script side. The one exact range
-read that is reachable (`ProfileCollection.DiagnoseIntersections`, from the
-Loft command) measures a body against a wire body only, and a distance put
-together from it is exact only for bodies with planar faces. An exact tool
-for whole bodies in general cannot be built from what is exposed, and an
-estimate is not shipped. What exists and what was probed is in
-`discovery/tools-2026-11/FINDINGS.md`. For a face pair, use
-`plasticity_measure_parallel_planar_face_clearance` or
-`plasticity_measure_nonparallel_planar_polygon_clearance`.
+`plasticity_measure_body_clearance` gives the exact minimum distance between
+two whole Solid bodies whose faces are all planar and whose edges are all
+straight: boxes, plates, brackets, pockets, slots, square holes, chamfered
+blocks, at any angle. It reads the native B-Rep and changes nothing.
+
+Input: `pairs` (1 to 64 pairs of body IDs), `revision`, optional
+`minimumClearanceMm`.
+
+Per pair:
+
+- `clear`: the bodies share no point. `minimumDistanceMm` is the distance,
+  `closestPointsMm` the two closest points, `closestFeatures` the vertex, edge
+  or face each point lies on, `closestPairKind` how the minimum was found. A
+  body in a through-hole or in a closed cavity of the other is `clear`, with
+  the distance to the nearest wall.
+- `touching`: the boundaries meet (closer than `contactToleranceMm`, 1e-5 mm,
+  the kernel's resolution) and the kernel's interference check finds no
+  shared volume. `minimumDistanceMm` is 0.
+- `interfering`: the boundaries meet and the kernel finds shared volume
+  (`interference.overlapVolumeMm3`), or one body lies wholly in the material
+  of the other (reason `first-inside-second` or `second-inside-first`;
+  `surfaceDistanceMm` is then the distance between the two boundaries).
+- `contact-unresolved`: the boundaries meet and the kernel could not tell
+  touching from shared volume. No distance is given.
+- `unsupported`: a body has a curved face or a curved edge, is not a Solid,
+  or its topology is incomplete. `reasons` names the faces or edges. Nothing
+  is estimated.
+
+With `minimumClearanceMm`, every pair with a distance also reports
+`meetsMinimumClearance` (true only for `clear` pairs at or above the value).
+
+How it works. The minimum distance between two flat-faced boundaries is
+always reached on a vertex against a trimmed face, on an edge against an
+edge, or where an edge passes through a face. The tool examines every such
+pair of the two bodies (bounding boxes only skip pairs that cannot be
+closer), so the result does not depend on a sampling density or on where a
+section was cut. The closest points of two nearly parallel edges are solved
+in exact integer arithmetic. Each distance is the distance between two real
+points of the two bodies. When the boundaries are apart, a ray-parity test of
+one vertex per boundary lump decides whether one body is inside the other.
+
+Limits:
+
+- Flat faces and straight edges only. A body with a cylinder, a fillet, a
+  round hole or a spline face is `unsupported`. For such bodies
+  `plasticity_check_interference` still answers shared volume, and the two
+  face tools answer chosen pairs of planar faces.
+- At most 40 million edge pairs per body pair (about 6,000 edges on each).
+- Gaps below 1e-5 mm are contact: the kernel cannot tell them from touching.
+- All contact pairs of one call go to one `plasticity_check_interference`
+  request, with its 10 s limit.
+
+Why it is computed here and not by the kernel: Plasticity 26.1.3 exposes no
+distance between two solids to its script side
+(`discovery/tools-2026-11/FINDINGS.md`).
+
+Proof: `discovery/clearance-proof-2026-11/FINDINGS.md`. Generated pairs with
+known gaps against an exact integer reference (`npm run proof:body-clearance`),
+planted defects (`npm run proof:body-clearance-mutants`), and kernel-built
+bodies in a live document (`npm run accept:native-body-clearance`).
 
 Live acceptance: `npm run accept:native-tools-2026-11`.
 

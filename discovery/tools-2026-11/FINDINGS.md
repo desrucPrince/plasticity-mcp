@@ -66,6 +66,9 @@ not built.
   fails for curved faces: a sphere and a box are closest at interior points of two faces. So it is not an exact tool
   for whole bodies in general, and it needs kernel wire bodies built from edges (not probed: how to make them without
   touching the document). A tool limited to planar-faced bodies is possible in principle; it was not built or probed.
+  Update 2026-11-28: that tool now exists. `plasticity_measure_body_clearance` computes the distance of two flat-faced
+  Solids from their B-Rep vertices, edges and trimmed faces, without the kernel's range read and without wire bodies
+  (`discovery/clearance-proof-2026-11/FINDINGS.md`). Bodies with curved faces stay unsupported.
 - From `DistancesToPoints` a body distance is a search over points of one body: a sampled estimate, not an exact value.
 - `BodyCollection.SplitAtIntersections` reaches `PK_TOPOL_range`, but it splits edges of its bodies. It is not a read.
 - The existing exact tools stay the answer for face pairs: `plasticity_measure_parallel_planar_face_clearance` and

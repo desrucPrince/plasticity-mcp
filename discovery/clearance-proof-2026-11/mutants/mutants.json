@@ -1,0 +1,258 @@
+{
+  "casesPerMutantLimit": 3600,
+  "mutants": [
+    {
+      "name": "no-vertex-face-first",
+      "defect": "vertices of the first body are not tested against faces of the second",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 1,
+        "failure": "distance 23.079607018125582 differs from the exact 6.41 by 16.669607018125582"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "no-vertex-face-second",
+      "defect": "vertices of the second body are not tested against faces of the first",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 1,
+        "failure": "swapped order gives 23.079607018125582, not 6.40999999999999"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "no-edge-edge",
+      "defect": "edge pairs are not tested",
+      "killed": true,
+      "by": {
+        "family": "boxes",
+        "seed": 1,
+        "failure": "tool threw: no closest feature pair was found"
+      },
+      "casesRun": 1
+    },
+    {
+      "name": "no-edge-through-face-first",
+      "defect": "edges of the first body through faces of the second are not found",
+      "killed": true,
+      "by": {
+        "family": "random-stars",
+        "seed": 3,
+        "failure": "swapped order gives 2.32576006441224, not 0"
+      },
+      "casesRun": 34
+    },
+    {
+      "name": "no-edge-through-face-second",
+      "defect": "edges of the second body through faces of the first are not found",
+      "killed": true,
+      "by": {
+        "family": "random-stars",
+        "seed": 3,
+        "failure": "swapped order gives 0, not 2.32576006441224"
+      },
+      "casesRun": 34
+    },
+    {
+      "name": "no-interior-edge-pair",
+      "defect": "two edges are only compared at their ends",
+      "killed": true,
+      "by": {
+        "family": "ridges",
+        "seed": 1,
+        "failure": "distance 109.07386916161272 differs from the exact 0.784 by 108.28986916161271"
+      },
+      "casesRun": 7
+    },
+    {
+      "name": "no-exact-near-parallel",
+      "defect": "nearly parallel edges are only compared at their ends",
+      "killed": true,
+      "by": {
+        "family": "ridges",
+        "seed": 8,
+        "failure": "distance 5.339246283699561 differs from the exact 0.011 by 5.328246283699561"
+      },
+      "casesRun": 91
+    },
+    {
+      "name": "no-end-case",
+      "defect": "one of the four end cases of an edge pair is missing",
+      "killed": true,
+      "by": {
+        "family": "polycubes",
+        "seed": 1,
+        "failure": "distance 12.325456568952562 differs from the exact 11.556431304049148 by 0.7690252649034139"
+      },
+      "casesRun": 11
+    },
+    {
+      "name": "wrong-end-projection",
+      "defect": "an end of one edge is projected to the wrong side",
+      "killed": true,
+      "by": {
+        "family": "polycubes",
+        "seed": 29,
+        "failure": "distance 5.078715606203653 differs from the exact 4.53554533062743 by 0.5431702755762231"
+      },
+      "casesRun": 347
+    },
+    {
+      "name": "no-containment",
+      "defect": "a body inside the other is reported as apart",
+      "killed": true,
+      "by": {
+        "family": "lumps",
+        "seed": 1,
+        "failure": "the bodies overlap but the tool says apart by 1.679000000000002"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "containment-one-lump",
+      "defect": "only one lump of a body is tested for lying inside the other",
+      "killed": true,
+      "by": {
+        "family": "lumps",
+        "seed": 1,
+        "failure": "swapped order gives relation apart"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "parity-inverted",
+      "defect": "inside and outside are swapped",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 1,
+        "failure": "slid by 0.999: relation first-inside-second"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "edge-prune-too-eager",
+      "defect": "edge pairs are dropped by a bound that is too tight",
+      "killed": true,
+      "by": {
+        "family": "boxes",
+        "seed": 1,
+        "failure": "distance 30.018790681837917 differs from the exact 21.4209988796041 by 8.597791802233818"
+      },
+      "casesRun": 1
+    },
+    {
+      "name": "vertex-prune-too-eager",
+      "defect": "vertex-face pairs are dropped by a bound that is too tight",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 2,
+        "failure": "slid by 0.5 of 17: distance 12.396296296296297, expected 8.5"
+      },
+      "casesRun": 15
+    },
+    {
+      "name": "box-prune-too-eager",
+      "defect": "vertices are dropped by a body bound that is too tight",
+      "killed": true,
+      "by": {
+        "family": "polycubes",
+        "seed": 4,
+        "failure": "distance 29.401791809091378 differs from the exact 28.720631224764468 by 0.6811605843269106"
+      },
+      "casesRun": 47
+    },
+    {
+      "name": "vertex-face-ignores-trim",
+      "defect": "a vertex is measured to the whole plane of a face, not to the trimmed face",
+      "killed": true,
+      "by": {
+        "family": "boxes",
+        "seed": 1,
+        "failure": "distance 0.050999999999256085 differs from the exact 21.4209988796041 by 21.369998879604843"
+      },
+      "casesRun": 1
+    },
+    {
+      "name": "through-face-ignores-trim",
+      "defect": "an edge that crosses the plane of a face counts as crossing the face",
+      "killed": true,
+      "by": {
+        "family": "boxes",
+        "seed": 1,
+        "failure": "slid by 0.999 of 21.420998879604053: distance 0, expected 0.02142099887960407"
+      },
+      "casesRun": 1
+    },
+    {
+      "name": "face-trim-skips-edge",
+      "defect": "the last boundary edge of every face is ignored in the trim test",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 1,
+        "failure": "swapped order gives 6.370181702645207, not 6.40999999999999"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "contact-tolerance-wide",
+      "defect": "gaps below 0.001 mm count as contact",
+      "killed": true,
+      "by": {
+        "family": "boxes-tiny-gap",
+        "seed": 1,
+        "failure": "expected relation apart, tool says surfaces-in-contact"
+      },
+      "casesRun": 2
+    },
+    {
+      "name": "wrong-foot-point",
+      "defect": "the closest point on a face is on the wrong side of the vertex",
+      "killed": true,
+      "by": {
+        "family": "vertex-over-plate",
+        "seed": 1,
+        "failure": "second closest point is 12.820000000000004 off its face"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "wrong-feature",
+      "defect": "the closest feature names the wrong end of an edge",
+      "killed": true,
+      "by": {
+        "family": "polycubes-aligned",
+        "seed": 1,
+        "failure": "first closest point is 4 off its vertex"
+      },
+      "casesRun": 12
+    },
+    {
+      "name": "float-near-parallel",
+      "defect": "nearly parallel edges are solved in doubles, not exactly",
+      "killed": true,
+      "by": {
+        "family": "ridges",
+        "seed": 9,
+        "failure": "distance 0.10000000402241432 differs from the exact 0.1 by 4.0224143182943095e-9"
+      },
+      "casesRun": 103
+    },
+    {
+      "name": "float-near-parallel-bound",
+      "defect": "the test for when the exact solve is needed is too optimistic",
+      "killed": true,
+      "by": {
+        "family": "ridges",
+        "seed": 8,
+        "failure": "distance 5.339246283699561 differs from the exact 0.011 by 5.328246283699561"
+      },
+      "casesRun": 91
+    }
+  ]
+}
