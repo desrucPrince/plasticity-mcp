@@ -1,0 +1,32 @@
+{
+  "family": "vertex-over-plate",
+  "firstSeed": 30001,
+  "lastSeed": 40000,
+  "cases": 10000,
+  "passed": 10000,
+  "failed": 0,
+  "generatorErrors": 0,
+  "truth": {
+    "apart": 5930,
+    "touching": 1984,
+    "overlap": 2086
+  },
+  "toolRelation": {
+    "surfaces-in-contact": 4070,
+    "apart": 5930
+  },
+  "closestPairKind": {
+    "edge-through-face": 2657,
+    "vertex-face": 7343
+  },
+  "withConstructedTruth": 10000,
+  "exactSolves": 0,
+  "maxAbsErrorMm": 7.460698725481052e-14,
+  "maxAbsErrorSeed": 36427,
+  "maxErrorUlps": 0.8469876480967986,
+  "maxCoordinateMm": 518.5739130434782,
+  "smallestPositiveGapMm": 0.003,
+  "largestGapMm": 30,
+  "seconds": 22.334,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance.ts"
+}

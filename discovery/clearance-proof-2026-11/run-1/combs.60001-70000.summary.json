@@ -1,0 +1,35 @@
+{
+  "family": "combs",
+  "firstSeed": 60001,
+  "lastSeed": 70000,
+  "cases": 10000,
+  "passed": 10000,
+  "failed": 0,
+  "generatorErrors": 0,
+  "truth": {
+    "apart": 8976,
+    "touching": 1024,
+    "overlap": 0
+  },
+  "toolRelation": {
+    "apart": 8976,
+    "surfaces-in-contact": 1024
+  },
+  "closestPairKind": {
+    "vertex-face": 4280,
+    "edge-edge": 2675,
+    "face-vertex": 2441,
+    "edge-through-face": 574,
+    "face-through-edge": 30
+  },
+  "withConstructedTruth": 10000,
+  "exactSolves": 3228,
+  "maxAbsErrorMm": 8.409939411535561e-14,
+  "maxAbsErrorSeed": 62609,
+  "maxErrorUlps": 1.5979273687720843,
+  "maxCoordinateMm": 348.6951219512195,
+  "smallestPositiveGapMm": 0.001,
+  "largestGapMm": 0.95,
+  "seconds": 207.22,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance.ts"
+}

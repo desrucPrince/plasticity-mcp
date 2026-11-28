@@ -1,0 +1,33 @@
+{
+  "family": "lumps",
+  "firstSeed": 30001,
+  "lastSeed": 40000,
+  "cases": 10000,
+  "passed": 10000,
+  "failed": 0,
+  "generatorErrors": 0,
+  "truth": {
+    "apart": 4024,
+    "touching": 0,
+    "overlap": 5976
+  },
+  "toolRelation": {
+    "apart": 4024,
+    "second-inside-first": 2944,
+    "first-inside-second": 3032
+  },
+  "closestPairKind": {
+    "vertex-face": 4990,
+    "face-vertex": 5010
+  },
+  "withConstructedTruth": 10000,
+  "exactSolves": 0,
+  "maxAbsErrorMm": 9.137135492665038e-14,
+  "maxAbsErrorSeed": 30055,
+  "maxErrorUlps": 1.4384757731904925,
+  "maxCoordinateMm": 411.076,
+  "smallestPositiveGapMm": 0.001,
+  "largestGapMm": 3,
+  "seconds": 90.212,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance.ts"
+}

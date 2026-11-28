@@ -358,7 +358,7 @@ flushed when its step completes.
 The compact tool list also names `plasticity_create_rib`,
 `plasticity_create_screw_boss_pattern`, `plasticity_create_connector_opening`,
 `plasticity_create_through_hole_pattern`, `plasticity_create_countersink_pattern`,
-`plasticity_check_interference`,
+`plasticity_check_interference`, `plasticity_measure_body_clearance`,
 `plasticity_measure_parallel_planar_face_clearance` and
 `plasticity_set_driving_distance`, so a typical part needs no catalog lookup.
 `plasticity_create_cylinder` takes `centerMm` as the centre of the BASE face;
@@ -4841,17 +4841,24 @@ Per pair:
   the kernel's resolution) and the kernel's interference check finds no
   shared volume. `minimumDistanceMm` is 0.
 - `interfering`: the boundaries meet and the kernel finds shared volume
-  (`interference.overlapVolumeMm3`), or one body lies wholly in the material
-  of the other (reason `first-inside-second` or `second-inside-first`;
-  `surfaceDistanceMm` is then the distance between the two boundaries).
+  (`interference.overlapVolumeMm3`), or one body, or one lump of it, lies in
+  the material of the other (reason `first-inside-second` or
+  `second-inside-first`; `surfaceDistanceMm` is then the distance between the
+  two boundaries). The kernel confirms containment and gives the volume. If
+  the kernel gives no answer, the pair is still `interfering` (reason
+  `kernel-gave-no-answer` or `kernel-interference-check-failed`); if it finds
+  no shared volume, the pair is `unsupported`.
 - `contact-unresolved`: the boundaries meet and the kernel could not tell
   touching from shared volume. No distance is given.
 - `unsupported`: a body has a curved face or a curved edge, is not a Solid,
-  or its topology is incomplete. `reasons` names the faces or edges. Nothing
-  is estimated.
+  has a face with a vertex more than 1e-7 mm off its plane
+  (`face-not-planar`), or its topology is incomplete. `reasons` says which.
+  Nothing is estimated.
 
 With `minimumClearanceMm`, every pair with a distance also reports
 `meetsMinimumClearance` (true only for `clear` pairs at or above the value).
+It is absent for `unsupported` and `contact-unresolved` pairs: read absent as
+not proven.
 
 How it works. The minimum distance between two flat-faced boundaries is
 always reached on a vertex against a trimmed face, on an edge against an
@@ -4870,6 +4877,12 @@ Limits:
   `plasticity_check_interference` still answers shared volume, and the two
   face tools answer chosen pairs of planar faces.
 - At most 40 million edge pairs per body pair (about 6,000 edges on each).
+  The work runs in the server process: two bodies of 4,800 edges each took
+  2 s.
+- Live-tested on bodies the kernel built from boxes (unions, any rotation).
+  Chamfered, angle-cut and imported bodies are covered by the generated
+  proof only; an imported body whose vertices sit more than 1e-7 mm off
+  their face planes is refused as `face-not-planar`.
 - Gaps below 1e-5 mm are contact: the kernel cannot tell them from touching.
 - All contact pairs of one call go to one `plasticity_check_interference`
   request, with its 10 s limit.

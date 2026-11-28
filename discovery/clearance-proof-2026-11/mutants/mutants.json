@@ -74,7 +74,7 @@
       "by": {
         "family": "ridges",
         "seed": 8,
-        "failure": "distance 5.339246283699561 differs from the exact 0.011 by 5.328246283699561"
+        "failure": "distance 5.339246283699552 differs from the exact 0.011 by 5.328246283699552"
       },
       "casesRun": 91
     },
@@ -217,7 +217,7 @@
       "by": {
         "family": "vertex-over-plate",
         "seed": 1,
-        "failure": "second closest point is 12.820000000000004 off its face"
+        "failure": "second closest point is 12.819999999999997 off its face"
       },
       "casesRun": 3
     },
@@ -238,10 +238,10 @@
       "killed": true,
       "by": {
         "family": "ridges",
-        "seed": 9,
-        "failure": "distance 0.10000000402241432 differs from the exact 0.1 by 4.0224143182943095e-9"
+        "seed": 20,
+        "failure": "slid by 0.5 of 1.8480000000000103: distance 0.9240023135385922, expected 0.9240000000000052"
       },
-      "casesRun": 103
+      "casesRun": 235
     },
     {
       "name": "float-near-parallel-bound",
@@ -250,7 +250,7 @@
       "by": {
         "family": "ridges",
         "seed": 8,
-        "failure": "distance 5.339246283699561 differs from the exact 0.011 by 5.328246283699561"
+        "failure": "distance 5.339246283699552 differs from the exact 0.011 by 5.328246283699552"
       },
       "casesRun": 91
     }

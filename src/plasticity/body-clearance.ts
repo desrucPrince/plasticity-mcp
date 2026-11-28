@@ -10,9 +10,8 @@
 // When the boundaries are apart, one body can still lie inside the material of the other. A ray-parity test of one
 // vertex per connected boundary component decides that.
 //
-// Arithmetic: IEEE doubles. Each reported distance is the distance between two real points of the two boundaries
-// (the closest points), so rounding can only move it up, by the order of 1e-16 times the coordinate size. The one
-// ill-conditioned step, the closest points of two nearly parallel edges, is solved in exact integer arithmetic.
+// Arithmetic: IEEE doubles. Each reported distance is the distance between two points of the two boundaries (the
+// closest points), right to a few units in the last place of the largest coordinate. The one ill-conditioned step, the closest points of two nearly parallel edges, is solved in exact integer arithmetic.
 
 export type Vector3 = [number, number, number];
 
@@ -210,6 +209,7 @@ export function measurePreparedClearance(a: PreparedClearanceBody, b: PreparedCl
   let featureA: ClearanceFeature = { type: "vertex", id: -1 };
   let featureB: ClearanceFeature = { type: "vertex", id: -1 };
   let kind: PolyhedronClearance["closestPairKind"] = "edge-edge";
+  let bestEdgePair: [number, number] | undefined;
 
   // 1. Vertex against trimmed face, both ways.
   const vertexFace = (vertexBody: PreparedClearanceBody, faceBody: PreparedClearanceBody, vertexIsFirst: boolean): void => {
@@ -257,9 +257,26 @@ export function measurePreparedClearance(a: PreparedClearanceBody, b: PreparedCl
         bestSquared = closest.distanceSquared;
         best = Math.sqrt(bestSquared);
         pointA = closest.first; pointB = closest.second; kind = "edge-edge";
+        bestEdgePair = closest.s > 0 && closest.s < 1 && closest.t > 0 && closest.t < 1 ? [i, j] : undefined;
         featureA = closest.s === 0 ? { type: "vertex", id: a.vertexIds[a.edgeStart[i]!]! } : closest.s === 1 ? { type: "vertex", id: a.vertexIds[a.edgeEnd[i]!]! } : { type: "edge", id: a.edgeIds[i]! };
         featureB = closest.t === 0 ? { type: "vertex", id: b.vertexIds[b.edgeStart[j]!]! } : closest.t === 1 ? { type: "vertex", id: b.vertexIds[b.edgeEnd[j]!]! } : { type: "edge", id: b.edgeIds[j]! };
       }
+    }
+  }
+
+  // The winning pair, when it is interior to both edges, is solved once more in exact arithmetic: the solve in doubles
+  // loses accuracy in proportion to 1 / sin of the angle between the edges.
+  if (kind === "edge-edge" && bestEdgePair) {
+    const [i, j] = bestEdgePair;
+    const p1 = a.points[a.edgeStart[i]!]!; const q1 = a.points[a.edgeEnd[i]!]!;
+    const p2 = b.points[b.edgeStart[j]!]!; const q2 = b.points[b.edgeEnd[j]!]!;
+    counts.exactEdgePairSolves += 1;
+    const exact = exactInteriorClosest(p1, q1, p2, q2);
+    if (exact) {
+      bestSquared = exact.distanceSquared;
+      best = Math.sqrt(bestSquared);
+      pointA = [p1[0] + (q1[0] - p1[0]) * exact.s, p1[1] + (q1[1] - p1[1]) * exact.s, p1[2] + (q1[2] - p1[2]) * exact.s];
+      pointB = [p2[0] + (q2[0] - p2[0]) * exact.t, p2[1] + (q2[1] - p2[1]) * exact.t, p2[2] + (q2[2] - p2[2]) * exact.t];
     }
   }
 

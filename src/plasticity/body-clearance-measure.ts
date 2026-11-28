@@ -67,7 +67,11 @@ export async function measureBodyClearance(
   let kernel: BodyInterferencePairEvidence[] = [];
   let kernelError: string | undefined;
   if (forKernel.length > 0) {
-    try { kernel = (await checkBodyInterference(runtime, forKernel, revision, sessionId)).pairs; } catch (error) { kernelError = String((error as Error)?.message ?? error).slice(0, 240); }
+    try { kernel = (await checkBodyInterference(runtime, forKernel, revision, sessionId)).pairs; } catch (error) {
+      // A stale revision is the caller's to handle, as in plasticity_check_interference; any other failure leaves the pair unsettled.
+      if (/^Stale reference/.test(String((error as Error)?.message))) throw error;
+      kernelError = String((error as Error)?.message ?? error).slice(0, 240);
+    }
   }
   const results = measured.map(({ pending, ...pair }): BodyClearancePairEvidence => {
     const settled = pending ? settleWithKernel(pair, pending, kernel.find((item) => item.firstBodyId === pair.firstBodyId && item.secondBodyId === pair.secondBodyId), kernelError) : pair;
@@ -149,7 +153,8 @@ function settleWithKernel(pair: BodyClearancePairEvidence, pending: Pending, ker
     if (kernel?.status === "no-volumetric-interference") return withKernel("touching", ["boundaries-in-contact", "kernel-found-no-shared-volume"], true);
     return withKernel("contact-unresolved", ["boundaries-in-contact", kernelError ? `kernel-interference-check-failed: ${kernelError}` : "kernel-could-not-tell-touching-from-shared-volume"], false);
   }
-  // One boundary lies wholly in the material of the other body. The kernel must agree before it is reported.
+  // A boundary lump of one body lies in the material of the other. The kernel confirms it and gives the volume; when it
+  // contradicts, nothing is claimed; when it gives no answer, the pair is still reported interfering (the safe side).
   if (kernel?.status === "interfere") return withKernel("interfering", [pending, "kernel-found-shared-volume"], true);
   if (kernel?.status === "no-volumetric-interference") return withKernel("unsupported", [pending, "kernel-found-no-shared-volume", "containment-test-and-kernel-disagree"], false);
   return withKernel("interfering", [pending, kernelError ? `kernel-interference-check-failed: ${kernelError}` : "kernel-gave-no-answer"], true);
@@ -164,6 +169,15 @@ export function clearanceInputFromBody(body: RuntimeState["bodies"][number]): Cl
   const curvedEdges = body.edges.filter((edge) => !edge.line).map((edge) => edge.id);
   if (curvedEdges.length > 0) fail("curved-edge", `${curvedEdges.length} of its ${body.edges.length} edges are not straight (${curvedEdges.slice(0, 5).join(", ")}${curvedEdges.length > 5 ? ", ..." : ""})`);
   if (!body.vertices || body.vertices.length === 0) fail("incomplete-topology", "it has no native B-Rep vertices");
+  // The state lists a face or an edge only when the renderer has a view of it. A body read short of its topology
+  // could still look closed, so the lists and the extent must match the kernel's own.
+  if (body.faceIds.length !== body.faces.length || body.edgeIds.length !== body.edges.length) fail("incomplete-topology", "its face or edge list is shorter than its topology");
+  if (body.boundsMm) {
+    for (let axis = 0; axis < 3; axis += 1) {
+      const values = body.vertices!.map((vertex) => vertex.positionMm[axis]!);
+      if (Math.abs(Math.min(...values) - body.boundsMm.min[axis]!) > 1e-6 || Math.abs(Math.max(...values) - body.boundsMm.max[axis]!) > 1e-6) fail("incomplete-topology", "its vertices do not span the kernel's bounds of the body");
+    }
+  }
   const vertexIndex = new Map(body.vertices!.map((vertex, index) => [vertex.id, index]));
   const edgeIndex = new Map(body.edges.map((edge, index) => [edge.id, index]));
   return {

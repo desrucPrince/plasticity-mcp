@@ -2,7 +2,7 @@
 //   node scripts/clearance-proof/run.ts --out DIR [--families a,b] [--count N] [--start S] [--tool PATH]
 // A family whose summary file exists in DIR is skipped, so an interrupted run can be started again.
 
-import { existsSync, mkdirSync, writeFileSync, appendFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -23,7 +23,12 @@ for (const family of families) {
   const make = FAMILIES[family];
   if (!make) throw new Error(`Unknown family ${family}`);
   const summaryPath = join(out, `${family}.${start}-${start + count - 1}.summary.json`);
-  if (existsSync(summaryPath)) { console.log(`${family}: summary exists, skipped`); continue; }
+  if (existsSync(summaryPath)) {
+    const earlier = JSON.parse(readFileSync(summaryPath, "utf8")) as { failed: number; generatorErrors: number };
+    if (earlier.failed > 0 || earlier.generatorErrors > 0) process.exitCode = 1;
+    console.log(`${family}: summary exists, skipped`);
+    continue;
+  }
   const failurePath = join(out, `${family}.${start}-${start + count - 1}.failures.jsonl`);
   const began = Date.now();
   const summary = {
@@ -61,5 +66,6 @@ for (const family of families) {
   }
   summary.seconds = (Date.now() - began) / 1000;
   writeFileSync(summaryPath, `${JSON.stringify(summary, null, 2)}\n`);
+  if (summary.failed > 0 || summary.generatorErrors > 0) process.exitCode = 1;
   console.log(`${family}: ${summary.passed}/${summary.cases} passed, ${summary.failed} failed, ${summary.generatorErrors} generator errors, max error ${summary.maxAbsErrorMm} mm, ${summary.seconds.toFixed(1)} s`);
 }

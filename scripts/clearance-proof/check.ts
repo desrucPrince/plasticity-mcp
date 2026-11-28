@@ -121,16 +121,18 @@ function featureMiss(body: ClearanceBodyInput, feature: ClearanceFeature, point:
   if (!face) return Infinity;
   const segments = face.edges.map((index) => [body.vertices[body.edges[index]!.start]!.positionMm, body.vertices[body.edges[index]!.end]!.positionMm] as [Vector3, Vector3]);
   const toBoundary = Math.min(...segments.map(([a, b]) => pointSegment(point, a, b)));
-  // Plane through three face vertices that are well spread.
-  const points = [...new Set(face.edges.flatMap((index) => [body.edges[index]!.start, body.edges[index]!.end]))].map((index) => body.vertices[index]!.positionMm);
+  // Plane normal from the longest edge and the edge most across it (far corners of a long thin face are nearly in line).
+  const points = [segments[0]![0]];
+  const directions = segments.map(([a, b]) => { const d = subtract(b, a); const length = Math.hypot(...d); return { unit: [d[0] / length, d[1] / length, d[2] / length] as Vector3, length }; });
+  const longest = directions.reduce((best, item) => (item.length > best.length ? item : best));
   let normal: Vector3 = [0, 0, 0];
   let widest = 0;
-  for (let i = 1; i < points.length; i += 1) for (let j = i + 1; j < points.length; j += 1) {
-    const candidate = cross(subtract(points[i]!, points[0]!), subtract(points[j]!, points[0]!));
-    const area = Math.hypot(...candidate);
-    if (area > widest) { widest = area; normal = [candidate[0] / area, candidate[1] / area, candidate[2] / area]; }
+  for (const item of directions) {
+    const candidate = cross(longest.unit, item.unit);
+    const sine = Math.hypot(...candidate);
+    if (sine > widest) { widest = sine; normal = [candidate[0] / sine, candidate[1] / sine, candidate[2] / sine]; }
   }
-  const offPlane = Math.abs(dot(subtract(point, points[0]!), normal));
+  const offPlane = Math.min(...segments.map(([a]) => Math.abs(dot(subtract(point, a), normal))));
   if (toBoundary <= 1e-9) return offPlane;
   // Parity of the boundary crossings of a slanted ray in the face plane: odd inside (outline and holes).
   const reference: Vector3 = Math.abs(normal[0]) < 0.6 ? [1, 0, 0] : [0, 1, 0];

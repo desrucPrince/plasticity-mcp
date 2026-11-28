@@ -21,7 +21,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 import { discoverPlasticityTargets } from "../src/cdp/discovery.ts";
 import { nativeFunction } from "../src/plasticity/native-function.ts";
 import { PlasticityRuntime } from "../src/plasticity/runtime.ts";
-import { type LocalBody, type Placement, commonScale, placePieces, polycube, randomSource, toToolInput } from "./clearance-proof/bodies.ts";
+import { type LocalBody, type Placement, commonScale, convexBody, convexPiece, placePieces, polycube, randomSource, toToolInput } from "./clearance-proof/bodies.ts";
 import { fractionToNumber, unionTruth } from "./clearance-proof/exact.ts";
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -60,7 +60,7 @@ const HELP = `Usage:
 Needs PLASTICITY_CDP_URL of an isolated Plasticity. Refuses a document that is not empty.
 Builds disposable bodies, measures every pair, deletes the bodies, and writes evidence.json.`;
 
-interface Entity { name: string; local: LocalBody; placement: Placement; boxes: Array<{ originMm: number[]; sizeMm: number[] }>; bodyId?: number }
+interface Entity { name: string; local: LocalBody; placement: Placement; boxes: Array<{ originMm: number[]; sizeMm: number[] }>; chamfer?: { ends: [number[], number[]]; distanceMm: number }; bodyId?: number }
 interface Group { entities: Entity[]; q: Placement["q"]; t: [number, number, number] }
 
 type Random = ReturnType<typeof randomSource>;
@@ -83,7 +83,7 @@ function shape(kind: string, random: Random): { xs: bigint[]; ys: bigint[]; zs: 
   }
 }
 
-const SHAPES = ["box", "box", "L", "U", "T", "plus", "frame", "pocket", "steps", "comb", "Z"] as const;
+const SHAPES = ["box", "box", "L", "U", "T", "plus", "frame", "pocket", "steps", "comb", "Z", "chamfer", "chamfer"] as const;
 
 function entity(name: string, xs: bigint[], ys: bigint[], zs: bigint[], filled: (i: number, j: number, k: number) => boolean): Entity {
   const local = polycube(xs, ys, zs, filled, true);
@@ -93,6 +93,17 @@ function entity(name: string, xs: bigint[], ys: bigint[], zs: bigint[], filled: 
     return { originMm: min.map((value) => value / UNIT), sizeMm: max.map((value, axis) => (value - min[axis]!) / UNIT) };
   });
   return { name, local, placement: { q: [1n, 0n, 0n, 0n], unitDen: BigInt(UNIT), t: [0n, 0n, 0n], tDen: BigInt(UNIT) }, boxes };
+}
+
+/** A box with one top edge chamfered: a sloped face that is parallel to no axis, cut by the kernel's own chamfer. */
+function chamferEntity(name: string, random: Random): Entity {
+  const X = BigInt(random.int(6 * UNIT, 20 * UNIT)); const Y = BigInt(random.int(4 * UNIT, 20 * UNIT)); const Z = BigInt(random.int(6 * UNIT, 20 * UNIT));
+  const c = BigInt(random.int(UNIT, 4 * UNIT));
+  const profile: Array<[bigint, bigint]> = [[0n, 0n], [X, 0n], [X, Z - c], [X - c, Z], [0n, Z]];
+  const vertices = [...profile.map(([x, z]) => [x, 0n, z] as [bigint, bigint, bigint]), ...profile.map(([x, z]) => [x, Y, z] as [bigint, bigint, bigint])];
+  const local = convexBody(convexPiece(vertices, [[0, 1, 2, 3, 4], [5, 9, 8, 7, 6], [0, 5, 6, 1], [1, 6, 7, 2], [2, 7, 8, 3], [3, 8, 9, 4], [4, 9, 5, 0]]));
+  const mm = (value: bigint): number => Number(value) / UNIT;
+  return { name, local, placement: { q: [1n, 0n, 0n, 0n], unitDen: BigInt(UNIT), t: [0n, 0n, 0n], tDen: BigInt(UNIT) }, boxes: [{ originMm: [0, 0, 0], sizeMm: [mm(X), mm(Y), mm(Z)] }], chamfer: { ends: [[mm(X), 0, mm(Z)], [mm(X), mm(Y), mm(Z)]], distanceMm: mm(c) } };
 }
 
 function boxEntity(name: string, min: number[], max: number[]): Entity {
@@ -182,9 +193,12 @@ async function main(): Promise<void> {
       const spread = 20 * Math.cbrt(options.bodies);
       for (let index = 0; index < options.bodies; index += 1) {
         const kind = random.pick(SHAPES);
-        const { xs, ys, zs, filled } = shape(kind, random);
+        const label = `s${scene} ${kind} ${index + 1}`;
+        let made: Entity;
+        if (kind === "chamfer") made = chamferEntity(label, random);
+        else { const { xs, ys, zs, filled } = shape(kind, random); made = entity(label, xs, ys, zs, filled); }
         const at = (): number => Math.round(random.next() * spread * UNIT) / UNIT;
-        groups.push({ entities: [entity(`s${scene} ${kind} ${index + 1}`, xs, ys, zs, filled)], q: randomQuaternion(random), t: [at(), at(), at()] });
+        groups.push({ entities: [made], q: randomQuaternion(random), t: [at(), at(), at()] });
       }
       evidence.scenes.push(await runScene(live, `random scene ${scene}`, groups, undefined, fail));
     }
@@ -223,10 +237,19 @@ async function runScene(live: Live, name: string, groups: Group[], designed: Arr
         await edit("plasticity_create_box", { originMm: box.originMm, sizeMm: box.sizeMm });
         const added = [...live.ids].filter((id) => !before.has(id));
         if (added.length !== 1) throw new Error(`${item.name}: a box did not add exactly one body`);
-        ids.push(added[0]);
+        ids.push(added[0]!);
       }
       if (ids.length > 1) await edit("plasticity_boolean", { targetIds: [ids[0]], toolIds: ids.slice(1), operation: "union" });
-      item.bodyId = ids[0];
+      item.bodyId = ids[0]!;
+      if (item.chamfer) {
+        const detail = (await call(live.client, "plasticity_body_info", { id: item.bodyId })).body;
+        const position = new Map<number, number[]>(detail.vertices.map((vertex: any) => [vertex.id, vertex.positionMm]));
+        const near = (p: number[], q: number[]): boolean => Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!) < 1e-6;
+        const edge = detail.edges.find((candidate: any) => candidate.vertexIds.length === 2 && item.chamfer!.ends.every((end) => candidate.vertexIds.some((id: number) => near(position.get(id)!, end))));
+        if (!edge) throw new Error(`${item.name}: the edge to chamfer was not found`);
+        await edit("plasticity_chamfer", { id: item.bodyId, edgeIds: [edge.id], distanceMm: item.chamfer.distanceMm });
+        if (!live.ids.has(item.bodyId)) throw new Error(`${item.name}: the chamfer changed the body ID`);
+      }
       entities.push(item);
     }
     const ids = group.entities.map((item) => item.bodyId!);

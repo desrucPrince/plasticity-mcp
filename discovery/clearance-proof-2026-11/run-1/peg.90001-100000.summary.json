@@ -1,0 +1,37 @@
+{
+  "family": "peg",
+  "firstSeed": 90001,
+  "lastSeed": 100000,
+  "cases": 10000,
+  "passed": 10000,
+  "failed": 0,
+  "generatorErrors": 0,
+  "truth": {
+    "apart": 3769,
+    "touching": 1870,
+    "overlap": 4361
+  },
+  "toolRelation": {
+    "surfaces-in-contact": 3748,
+    "apart": 3769,
+    "first-inside-second": 1242,
+    "second-inside-first": 1241
+  },
+  "closestPairKind": {
+    "face-vertex": 2783,
+    "edge-through-face": 1915,
+    "face-through-edge": 496,
+    "vertex-face": 2840,
+    "edge-edge": 1966
+  },
+  "withConstructedTruth": 10000,
+  "exactSolves": 6728,
+  "maxAbsErrorMm": 1.6685264281335321e-13,
+  "maxAbsErrorSeed": 94926,
+  "maxErrorUlps": 1.9843913955928645,
+  "maxCoordinateMm": 458.6333333333333,
+  "smallestPositiveGapMm": 0.001,
+  "largestGapMm": 1.677,
+  "seconds": 51.157,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance.ts"
+}

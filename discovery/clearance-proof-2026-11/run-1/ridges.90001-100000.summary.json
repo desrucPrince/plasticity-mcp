@@ -1,0 +1,33 @@
+{
+  "family": "ridges",
+  "firstSeed": 90001,
+  "lastSeed": 100000,
+  "cases": 10000,
+  "passed": 10000,
+  "failed": 0,
+  "generatorErrors": 0,
+  "truth": {
+    "apart": 6617,
+    "touching": 1682,
+    "overlap": 1701
+  },
+  "toolRelation": {
+    "surfaces-in-contact": 3383,
+    "apart": 6617
+  },
+  "closestPairKind": {
+    "edge-through-face": 2442,
+    "edge-edge": 7368,
+    "face-through-edge": 190
+  },
+  "withConstructedTruth": 10000,
+  "exactSolves": 19188,
+  "maxAbsErrorMm": 3.007899485041321e-12,
+  "maxAbsErrorSeed": 95573,
+  "maxErrorUlps": 0.6321486392834471,
+  "maxCoordinateMm": 91045.076,
+  "smallestPositiveGapMm": 0.001,
+  "largestGapMm": 4.998,
+  "seconds": 14.635,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance.ts"
+}

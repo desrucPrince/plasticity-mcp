@@ -1,0 +1,10 @@
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 1.0237644065824725e-13 mm, 457.4 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 8.91786644530157e-14 mm, 296.4 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 8.909539772616881e-14 mm, 243.8 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 9.323097849289752e-14 mm, 243.8 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 1.086630785351872e-13 mm, 229.4 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 9.645062526431047e-14 mm, 245.8 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 8.409939411535561e-14 mm, 207.2 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 9.370282327836321e-14 mm, 82.1 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 9.353628982466944e-14 mm, 77.3 s
+combs: 10000/10000 passed, 0 failed, 0 generator errors, max error 9.361955655151633e-14 mm, 114.3 s
