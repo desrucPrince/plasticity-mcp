@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { CdpClient, type WebSocketLike } from "./client.ts";
+import { CdpClient, defaultCdpTimeoutMs, type WebSocketLike } from "./client.ts";
 
 class FakeSocket implements WebSocketLike {
   readyState = 1;
@@ -87,4 +87,11 @@ test("times out a page screenshot request", async () => {
   await assert.rejects(client.captureScreenshot(), /timed out/i);
   const requests = socket.sent.map((message) => JSON.parse(message) as { method: string });
   assert.deepEqual(requests.map((request) => request.method), ["Page.captureScreenshot"]);
+});
+
+test("defaultCdpTimeoutMs: 10 s unless PLASTICITY_CDP_TIMEOUT_MS sets a valid value", () => {
+  assert.equal(defaultCdpTimeoutMs({}), 10_000);
+  assert.equal(defaultCdpTimeoutMs({ PLASTICITY_CDP_TIMEOUT_MS: "" }), 10_000);
+  assert.equal(defaultCdpTimeoutMs({ PLASTICITY_CDP_TIMEOUT_MS: "120000" }), 120_000);
+  for (const bad of ["999", "3600001", "abc", "1.5e3x", "12000.5"]) assert.throws(() => defaultCdpTimeoutMs({ PLASTICITY_CDP_TIMEOUT_MS: bad }), /PLASTICITY_CDP_TIMEOUT_MS/);
 });

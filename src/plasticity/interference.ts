@@ -1,6 +1,9 @@
 import { nativeFunction } from "./native-function.ts";
 import type { PlasticityRuntime, RuntimeState } from "./runtime.ts";
 
+// The pairwise booleans run in Plasticity's kernel: many pairs, or a busy machine, take far longer than the 10 s CDP default.
+const INTERFERENCE_CHECK_TIMEOUT_MS = 300_000;
+
 type Vector3 = [number, number, number];
 
 export interface BodyInterferencePair {
@@ -262,7 +265,7 @@ async function collectNativeIntersections(
       results.push(await inspectPair(args.pairs[index], args.temporaryIds[index]));
     }
     return results;
-  }`, ["BooleanFactory", "kernel_Solid", "pk_default"], [{ pairs, temporaryIds }]);
+  }`, ["BooleanFactory", "kernel_Solid", "pk_default"], [{ pairs, temporaryIds }], INTERFERENCE_CHECK_TIMEOUT_MS);
 }
 
 function validatePairs(state: RuntimeState, pairs: BodyInterferencePair[]): void {

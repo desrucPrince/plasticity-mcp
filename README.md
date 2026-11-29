@@ -153,6 +153,8 @@ To make it reachable by a tablet on the same private network, run `npm run start
 - **No status call before each edit.** Every edit result has the new revision and the changed bodies.
 - `PLASTICITY_TIMING=1` adds per-phase milliseconds to edit results. `discovery/bench.ts` is the
   live benchmark; see `discovery/PERF-SUMMARY.md`.
+- `PLASTICITY_CDP_TIMEOUT_MS` (1000 to 3600000, default 10000) sets the default CDP request timeout. Raise it
+  when long batches time out on a busy machine. `plasticity_check_interference` always allows 300 s.
 
 ## Development
 

@@ -19,6 +19,18 @@ interface CdpEnvelope {
   params?: unknown;
 }
 
+/**
+ * Default CDP request timeout. 10 s unless PLASTICITY_CDP_TIMEOUT_MS sets 1000..3600000 ms: long kernel work
+ * (batches, booleans) on a busy machine can exceed 10 s, and a timeout leaves the server uncertain until reconciled.
+ */
+export function defaultCdpTimeoutMs(env: Record<string, string | undefined> = process.env): number {
+  const raw = env.PLASTICITY_CDP_TIMEOUT_MS;
+  if (raw === undefined || raw.trim() === "") return 10_000;
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1_000 || value > 3_600_000) throw new Error(`PLASTICITY_CDP_TIMEOUT_MS must be an integer from 1000 to 3600000 ms, got ${JSON.stringify(raw)}`);
+  return value;
+}
+
 export class CdpClient {
   private nextId = 1;
   private readonly pending = new Map<number, PendingRequest>();
@@ -29,7 +41,7 @@ export class CdpClient {
 
   constructor(
     socket: WebSocketLike,
-    timeoutMs = 10_000,
+    timeoutMs = defaultCdpTimeoutMs(),
   ) {
     this.socket = socket;
     this.timeoutMs = timeoutMs;
@@ -38,7 +50,7 @@ export class CdpClient {
     socket.addEventListener("error", () => this.handleClose());
   }
 
-  static async connect(url: string, timeoutMs = 10_000): Promise<CdpClient> {
+  static async connect(url: string, timeoutMs = defaultCdpTimeoutMs()): Promise<CdpClient> {
     const parsed = new URL(url);
     const loopback = parsed.hostname === "127.0.0.1" || parsed.hostname === "[::1]" || parsed.hostname === "localhost";
     if (!loopback || (parsed.protocol !== "ws:" && parsed.protocol !== "wss:")) {
