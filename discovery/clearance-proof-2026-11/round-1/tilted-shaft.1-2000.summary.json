@@ -1,0 +1,26 @@
+{
+  "family": "tilted-shaft",
+  "firstSeed": 1,
+  "lastSeed": 2000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 0,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "apart": 1983,
+    "surfaces-in-contact": 17
+  },
+  "closestPairKind": {
+    "edge-face": 1989,
+    "face-face": 10,
+    "edge-edge": 1
+  },
+  "maxAbsErrorMm": 0,
+  "maxAbsErrorSeed": 0,
+  "maxBracketWidthMm": 0.0014867930596028506,
+  "apartByBracket": 1983,
+  "smallestGapMm": 0.0035089025529132043,
+  "seconds": 352.956,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}

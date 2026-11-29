@@ -135,3 +135,152 @@ vertices were within 2.3e-13 mm of the exact model.
   not compared with the reference.
 - The reference and the tool both rest on the same statement of the problem (distance of two polyhedra). The
   kernel's point-to-body distance in the live run is the one check from outside.
+
+# Extension to round features (2026-11-28, branch `feat/body-clearance-round`)
+
+The tool now also measures Solids whose faces are planes and circular cylinders and whose edges are lines and circular
+arcs (`src/plasticity/body-clearance-round.ts`): drilled holes, pins, bosses, tubes, slots with round ends, filleted
+straight edges, blind holes, counterbores, stepped shafts. Pairs of flat-faced bodies still take the path proven above.
+
+## Result
+
+- 240,000 generated pairs: 0 failures. For 160,000 the gap is known in closed form from the construction; the largest
+  error is 1.6e-13 mm. All 240,000 are also bracketed from both sides by the proven flat path on polygon bodies inside
+  and around the round ones (256 segments per circle; widest bracket 0.0033 mm), and checked for the closest points,
+  the order of the bodies and sliding along the closest pair.
+- The round path on the 12 flat-faced families against the exact integer reference: 24,000 pairs, 0 failures,
+  largest error 4.3e-12 mm.
+- 27 deliberate defects planted in the round path: all 27 caught.
+- 1,406 pairs of kernel-built bodies in a live 26.1.3 document: 0 failures. Every designed fit reads its designed gap
+  within 1.7e-13 mm. The kernel's point-to-body distance puts every closest point at the reported distance from the
+  other body within 1.8e-13 mm. Of 3,201,264 points spread over the bodies' boundaries the kernel found none nearer
+  than the reported minimum. The kernel's interference check agreed with every status.
+
+## What the kernel gives (probe, isolated instance)
+
+| built | faces | edges |
+|---|---|---|
+| free cylinder | 2 Plane, 1 Cylinder | 2 Circle with no vertex |
+| through hole, blind hole, boss | Plane, 1 Cylinder | Line, 2 Circle with no vertex |
+| half-round notch, hole that breaks a side wall, slot with round ends | Plane, Cylinder | Line, Circle with 2 vertices (arcs), 2 rulings per cylinder face |
+| tube | 2 Plane, 2 Cylinder | 4 Circle with no vertex |
+| cross-drilled holes | Plane, 4 Cylinder | Line, Circle, 4 Ellipse (refused) |
+
+A full circle has no vertex and a full cylinder face has no seam. `circleGeometry` carries centre, radius, normal,
+start, midpoint and end. A cylinder face is always bounded by circles about its axis and lines parallel to it; anything
+else (an ellipse where a hole meets a sloped face or another hole) is refused.
+
+## Method
+
+See the head of `body-clearance-round.ts` and `docs/tool-reference.md`. In short: vertex against face; edge against
+edge; critical points inside an edge against the inside of a face; the common perpendicular of two skew cylinder axes;
+points of the curves in which two faces cross away from every edge. Critical points along an arc are the roots of a
+derivative; an interval is dropped only when a bound on the next derivative proves it holds no root, and what
+survives is walked and bisected. Two arcs are searched from both sides. Every candidate is measured between two real
+points on the trimmed features.
+
+## Generated pairs (`npm run proof:round-clearance`, summaries in `round-1/`)
+
+| family | pairs | failed | apart | in contact | one inside the other | gap known by construction | max error vs construction mm | widest bracket mm |
+|---|---|---|---|---|---|---|---|---|
+| aligned-round | 20000 | 0 | 13688 | 6269 | 43 | 0 | | 0.0033 |
+| bar-across-pin | 20000 | 0 | 16045 | 3955 | 0 | 20000 | 9.6e-14 | 0.0000 |
+| key-in-slot | 20000 | 0 | 18045 | 1955 | 0 | 20000 | 1.4e-13 | 0.0010 |
+| nested | 20000 | 0 | 13290 | 0 | 6710 | 20000 | 1.3e-13 | 0.0015 |
+| pin-and-block | 20000 | 0 | 16045 | 3955 | 0 | 20000 | 1.6e-13 | 0.0016 |
+| pin-in-hole | 20000 | 0 | 15892 | 4108 | 0 | 20000 | 1.5e-13 | 0.0018 |
+| pin-over-plate | 20000 | 0 | 15892 | 4108 | 0 | 20000 | 1.3e-13 | 0.0000 |
+| pin-through | 20000 | 0 | 0 | 20000 | 0 | 20000 | | 0.0000 |
+| random-round | 20000 | 0 | 7812 | 12038 | 150 | 0 | | 0.0025 |
+| rim-near-axis | 20000 | 0 | 11234 | 8766 | 0 | 0 | | 0.0026 |
+| tilted-shaft | 20000 | 0 | 19896 | 104 | 0 | 0 | | 0.0015 |
+| two-pins | 20000 | 0 | 17001 | 2999 | 0 | 20000 | 1.4e-13 | 0.0023 |
+| total | 240000 | 0 | 164840 | 68257 | 6903 | 160000 | 1.6e-13 | 0.0033 |
+
+Families: `pin-in-hole` (coaxial and off centre; clearance R - r - offset), `pin-over-plate` (standing, lying, tilted),
+`two-pins` (skew side by side, parallel, end to end with an offset: rim to rim), `pin-and-block` (pin against a face, an
+edge, a filleted edge), `bar-across-pin` (a corner edge passing a pin's side), `key-in-slot` (round-ended key in a
+round-ended slot), `nested` (shaft in a tube's bore; pin wholly inside a solid block), `pin-through` (a pin through the
+middle of a plate, two pins through each other: shared volume with no edge contact), `tilted-shaft` (a shaft in a bore
+tilted by 1e-9 to 0.01 rad), `rim-near-axis` (a rim passing within 0 to 0.3 mm of a ring's axis), `random-round` and
+`aligned-round` (random prisms: pins, tubes, holed plates, rounded blocks, keys, slotted plates, blocks; random poses,
+and poses with parallel or perpendicular axes).
+
+A zero in the bracket column means the polygons happen to touch the circle exactly at the closest point (the family's
+symmetry); those families have a constructed truth. For the four families without one, the truth is known only to the
+width of the bracket.
+
+Run: `sh discovery/clearance-proof-2026-11/run-round.sh FAMILY[,FAMILY...]`.
+
+## Planted defects (`npm run proof:round-clearance-mutants`, `round-mutants/round-mutants.json`)
+
+| defect | what is wrong | first caught by | pairs run until caught |
+|---|---|---|---|
+| no-vertex-face | vertices are not tested against faces | random-round seed 5 | 59 |
+| no-arc-samples-on-faces | sample points of arcs are not tested against faces (families of equally near pairs) | pin-over-plate seed 1 | 2 |
+| no-edge-ends | the ends of an edge are not tested against the other edge | aligned-round seed 110 | 1320 |
+| no-arc-critical-points | points inside an arc are not tested against the other edge | rim-near-axis seed 1 | 10 |
+| no-line-line | two straight edges are not compared | random-round seed 1 | 11 |
+| no-edge-face | points inside an edge are not tested against the inside of a face | bar-across-pin seed 1 | 5 |
+| no-face-face | points inside two faces are not tested | two-pins seed 1 | 3 |
+| no-skew-perpendicular | the common perpendicular of two skew cylinders is not tested | two-pins seed 1 | 3 |
+| no-plane-cylinder-crossing | a cylinder that crosses a plane face away from every edge is not found | pin-through seed 1 | 8 |
+| no-cylinder-cylinder-crossing | two cylinders that cross away from every edge are not found | pin-through seed 3 | 32 |
+| no-containment | a body inside the other is reported as apart | nested seed 1 | 7 |
+| parity-inverted | inside and outside are swapped | key-in-slot seed 1 | 6 |
+| containment-ignores-cylinders | rays do not count crossings of cylinder faces | key-in-slot seed 2 | 18 |
+| cylinder-face-ignores-angle | a cylinder face is taken as the full ring between its circles | key-in-slot seed 2 | 18 |
+| cylinder-face-untrimmed | the nearest point on a cylinder counts even when it is off the face | key-in-slot seed 1 | 6 |
+| plane-face-ignores-arcs | round boundaries of a planar face are ignored in the trim test | key-in-slot seed 1 | 6 |
+| arc-wrong-way-round | an arc is taken as the other part of its circle | key-in-slot seed 1 | 6 |
+| arc-untrimmed | the nearest point on an arc is taken on its whole circle | key-in-slot seed 6 | 66 |
+| no-line-cylinder-approach | the point of a straight edge nearest to a cylinder axis is not tested | bar-across-pin seed 1 | 5 |
+| no-arc-plane-extremes | the highest and lowest points of an arc over a plane are not tested | aligned-round seed 22 | 264 |
+| no-arc-cylinder-approach | the points of an arc nearest to a cylinder axis are not tested | tilted-shaft seed 1 | 9 |
+| root-bound-too-small-line | the root search discards intervals with a bound that is too small (arc against line) | tilted-shaft seed 1 | 9 |
+| root-bound-too-small-circle | the root search discards intervals with a bound that is too small (arc against arc) | rim-near-axis seed 1 | 10 |
+| coarse-roots | a root is located to 1e-4 rad only | rim-near-axis seed 10 | 118 |
+| face-face-unprojected | a point inside two faces is measured where the formula put it, not on the faces | two-pins seed 1 | 3 |
+| arc-arc-weak-search | two arcs are searched along the first arc only, and a run of surviving intervals gives one root only | rim-near-axis seed 163 | 1954 |
+| contact-tolerance-wide | gaps below 0.01 mm count as contact | two-pins seed 6 | 63 |
+
+## Live (`npm run accept:native-round-clearance`, evidence in `live-round-1/evidence.json`)
+
+The kernel built the bodies: cylinders, Boolean union and difference, the fillet command, then a rotation and a move.
+Kinds: pin, tube, plate with a drilled hole, plate with a round-ended slot, key with round ends, block with four
+filleted edges, plain block, and four joined bodies (boss on a plate, plate with a blind hole, stepped shaft,
+counterbored plate). Each body is also known as one or two prisms; the bracket and the boundary points come from them.
+
+- Designed fits, each also rotated (26 pairs): pin 0.05 mm off centre in a hole reads 0.15; pins in a two-hole plate
+  0.2 and 0.25; key in slot 0.1; shaft in tube 0.3; pin over a block 0.35; pin resting on it: touching; pin beside a
+  fillet 0.4; pin in a blind hole 0.2; boss in a cover's hole 0.25; stepped shaft in a counterbore 0.05 (at the
+  shoulder); pin through the middle of a plate: interfering.
+- Five random scenes of 24 bodies, every pair (1,380): 1,173 clear, 207 interfering, 0 unsupported, 0 unresolved.
+  1,375 pairs took the round path, 5 the flat path.
+- Brackets from 720-segment polygons: widest 0.00017 mm.
+
+## What the proof and the review found in the round path
+
+1. Roots of the derivative were at first taken at the middle of an interval once too many intervals survived; a slid
+   pair read 1.1e-8 mm too much. Roots are now bisected.
+2. Review: with two cylinder axes 5e-8 to 1e-6 rad from parallel (a shaft in a bore of an imported assembly), the
+   common-perpendicular formula lost its accuracy and the pair it gave was accepted where the formula put it: a 0.1 mm
+   clearance read 0.056. Every face-face candidate is now put on the first face and measured to the nearest real
+   point of the second. Family `tilted-shaft` covers it.
+3. Review: the guard that compares what was read with the kernel's bounds was skipped for round bodies. It is back.
+4. Review: an arc that passes close to the axis of another circle could lose its closest pair. Two arcs are now
+   searched from both sides and a run of surviving intervals gives every root. Family `rim-near-axis` and the planted
+   defect `arc-arc-weak-search` cover it.
+5. A design slip of the live check itself (a shoulder gap of 0 where 0.05 was meant) was reported by the tool as
+   touching, which was right.
+
+## Limits of the round proof
+
+- Truth is exact for 160,000 pairs and for the designed live fits. For the random families it is a bracket of at most
+  0.0033 mm (generated) or 0.00017 mm (live), plus the kernel's point-to-body distance at the closest points.
+- All generated bodies are prisms. Joined bodies (bosses, blind holes, counterbores, stepped shafts) are in the live
+  check only.
+- Cones, spheres, tori, splines and ellipse edges are refused, so countersinks, cross-drilled holes and holes through
+  sloped faces are not measured.
+- The round path is solved in doubles. No exact reference exists for it; "exact" is claimed for the flat path only.
+- Imported STEP bodies were not tested.

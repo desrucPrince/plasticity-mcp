@@ -1,0 +1,3827 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-11-29T03:04:58.641Z",
+  "targetId": "CF6C862D6DA793C1CC7FB40B0635F87A",
+  "options": {
+    "scenes": 5,
+    "bodies": 24,
+    "seed": 1
+  },
+  "bracketSegments": 720,
+  "kernelToleranceMm": 0.00002,
+  "scenes": [
+    {
+      "summary": {
+        "name": "designed fits",
+        "bodies": 22,
+        "pairs": 13,
+        "clear": 11,
+        "touching": 1,
+        "interfering": 1,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 13
+        },
+        "closestPairKinds": {
+          "edge-face": 12,
+          "face-face": 1
+        },
+        "maxWitnessErrorMm": 1.428301921180264e-13,
+        "maxDesignErrorMm": 1.6631140908884845e-13,
+        "widestBracketMm": 0.00009281340780292746,
+        "sampleChecks": 26176,
+        "minSampleSlackMm": -6.744604874597826e-14,
+        "nearestSampleExcessMm": 0.00036161058551442693,
+        "smallestGapMm": 0.0499999999999997,
+        "placementErrorMm": 2.2914314707516465e-13,
+        "modelErrorMm": 0,
+        "seconds": 27.511
+      },
+      "pairs": [
+        {
+          "first": "plate",
+          "second": "pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.14999999999997726,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.14990718659220276,
+            0.15000000000000568
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "two-hole plate",
+          "second": "left pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.1999999999999567,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.19994478792649273,
+            0.19999999999997728
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "two-hole plate",
+          "second": "right pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.25,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.24995002355729287,
+            0.25
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "left pin",
+          "second": "right pin",
+          "status": "clear",
+          "minimumDistanceMm": 10.701953005805276,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            10.701927991671056,
+            10.701966269074935
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "slot plate",
+          "second": "key",
+          "status": "clear",
+          "minimumDistanceMm": 0.09999999999999432,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.09999999999999432,
+            0.09999999999999432
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "tube",
+          "second": "shaft",
+          "status": "clear",
+          "minimumDistanceMm": 0.2999999999999095,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.2999076625651299,
+            0.29999999999995036
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "table",
+          "second": "hovering pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.35,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.35,
+            0.35
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "table",
+          "second": "resting pin",
+          "status": "touching",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "no-volumetric-interference",
+          "overlapVolumeMm3": 0
+        },
+        {
+          "first": "filleted block",
+          "second": "corner pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.39999999999997915,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.3999999999999515,
+            0.39999999999995905
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "blind plate",
+          "second": "blind pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.19999999999990084,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.1999257492772151,
+            0.19999999999988544
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "boss plate",
+          "second": "cover",
+          "status": "clear",
+          "minimumDistanceMm": 0.2499999999998337,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.24994050423259553,
+            0.24999999999992206
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "counterbored plate",
+          "second": "stepped shaft",
+          "status": "clear",
+          "minimumDistanceMm": 0.0499999999999997,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.04999999999999931,
+            0.04999999999999931
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "solid plate",
+          "second": "through pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 113.09733552923257
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "designed fits, rotated",
+        "bodies": 22,
+        "pairs": 13,
+        "clear": 11,
+        "touching": 1,
+        "interfering": 1,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 13
+        },
+        "closestPairKinds": {
+          "edge-face": 11,
+          "edge-edge": 1,
+          "face-face": 1
+        },
+        "maxWitnessErrorMm": 1.8476886687324168e-13,
+        "maxDesignErrorMm": 1.7022494525065213e-13,
+        "widestBracketMm": 0.00009281340780412095,
+        "sampleChecks": 26176,
+        "minSampleSlackMm": -1.3047896096907152e-13,
+        "nearestSampleExcessMm": 0.00036161058552153236,
+        "smallestGapMm": 0.04999999999999574,
+        "placementErrorMm": 2.2918617622828184e-13,
+        "modelErrorMm": 0,
+        "seconds": 26.383
+      },
+      "pairs": [
+        {
+          "first": "plate rotated",
+          "second": "pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.14999999999999825,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.14990718659219657,
+            0.1500000000000007
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "two-hole plate rotated",
+          "second": "left pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.19999999999995616,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.19994478792649806,
+            0.19999999999996906
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "two-hole plate rotated",
+          "second": "right pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.24999999999997802,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.2499500235572949,
+            0.24999999999999933
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "left pin rotated",
+          "second": "right pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 10.701953005805217,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            10.70192799167103,
+            10.701966269074902
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "slot plate rotated",
+          "second": "key rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.09999999999996806,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.09999999999995755,
+            0.09999999999995755
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "tube rotated",
+          "second": "shaft rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.29999999999984706,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.299907662565173,
+            0.29999999999993676
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "table rotated",
+          "second": "hovering pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.34999999999993747,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.3499999999999641,
+            0.3499999999999628
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "table rotated",
+          "second": "resting pin rotated",
+          "status": "touching",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "no-volumetric-interference",
+          "overlapVolumeMm3": 0
+        },
+        {
+          "first": "filleted block rotated",
+          "second": "corner pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.40000000000003566,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.40000000000001856,
+            0.3999999999999705
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "blind plate rotated",
+          "second": "blind pin rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.1999999999999695,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.19992574927726453,
+            0.19999999999989496
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "boss plate rotated",
+          "second": "cover rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.24999999999982978,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.24994050423259906,
+            0.24999999999985523
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "counterbored plate rotated",
+          "second": "stepped shaft rotated",
+          "status": "clear",
+          "minimumDistanceMm": 0.04999999999999574,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.05000000000000715,
+            0.04999999999984128
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "solid plate rotated",
+          "second": "through pin rotated",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 113.09733552923458
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 1",
+        "bodies": 24,
+        "pairs": 276,
+        "clear": 255,
+        "touching": 0,
+        "interfering": 21,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 275,
+          "flat": 1
+        },
+        "closestPairKinds": {
+          "edge-edge": 181,
+          "edge-face": 67,
+          "vertex-face": 28
+        },
+        "maxWitnessErrorMm": 2.842170943040401e-14,
+        "maxDesignErrorMm": 0,
+        "widestBracketMm": 0.00016781593205195122,
+        "sampleChecks": 635826,
+        "minSampleSlackMm": -1.4210854715202004e-14,
+        "nearestSampleExcessMm": 0.006180227243628877,
+        "smallestGapMm": 0.33433179723501766,
+        "placementErrorMm": 1.6280579355608324e-14,
+        "modelErrorMm": 0,
+        "seconds": 222.607
+      },
+      "pairs": [
+        {
+          "first": "s1.1 blind-hole plate",
+          "second": "s1.3 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 32.88673862919653
+        },
+        {
+          "first": "s1.9 slotted plate",
+          "second": "s1.4 blind-hole plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.33433179723501766,
+          "method": "round",
+          "kind": "vertex-face",
+          "bracketMm": [
+            0.3343317972349751,
+            0.33433179723501294
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s1.17 tube",
+          "second": "s1.4 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 83.1303374574994
+        },
+        {
+          "first": "s1.4 blind-hole plate",
+          "second": "s1.22 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 9.856063765424263
+        },
+        {
+          "first": "s1.5 stepped shaft",
+          "second": "s1.15 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 23.886693811374244
+        },
+        {
+          "first": "s1.6 pin",
+          "second": "s1.8 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 172.5589093166931
+        },
+        {
+          "first": "s1.6 pin",
+          "second": "s1.10 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 57.057576713939646
+        },
+        {
+          "first": "s1.6 pin",
+          "second": "s1.18 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 46.76700832836986
+        },
+        {
+          "first": "s1.6 pin",
+          "second": "s1.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 313.69856389075085
+        },
+        {
+          "first": "s1.7 key",
+          "second": "s1.23 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 152.26035637418323
+        },
+        {
+          "first": "s1.8 boss plate",
+          "second": "s1.10 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 50.9413005235897
+        },
+        {
+          "first": "s1.8 boss plate",
+          "second": "s1.18 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.0440203369232401
+        },
+        {
+          "first": "s1.8 boss plate",
+          "second": "s1.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 84.65800187834019
+        },
+        {
+          "first": "s1.16 stepped shaft",
+          "second": "s1.9 slotted plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.9925518237086816,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.992546982167212,
+            0.992553700173061
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s1.9 slotted plate",
+          "second": "s1.17 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 111.79716549755987
+        },
+        {
+          "first": "s1.22 holed plate",
+          "second": "s1.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 99.08803677953604
+        },
+        {
+          "first": "s1.10 block",
+          "second": "s1.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 494.40888528532986
+        },
+        {
+          "first": "s1.11 blind-hole plate",
+          "second": "s1.15 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.0053108825973411595
+        },
+        {
+          "first": "s1.20 holed plate",
+          "second": "s1.11 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 845.680873116104
+        },
+        {
+          "first": "s1.14 key",
+          "second": "s1.20 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 365.5917239161396
+        },
+        {
+          "first": "s1.15 slotted plate",
+          "second": "s1.19 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 57.36778094195197
+        },
+        {
+          "first": "s1.20 holed plate",
+          "second": "s1.15 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 105.78362901589703
+        },
+        {
+          "first": "s1.22 holed plate",
+          "second": "s1.17 tube",
+          "status": "clear",
+          "minimumDistanceMm": 0.8334532806995505,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.8334065539425449,
+            0.8334769299256304
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s1.21 pin",
+          "second": "s1.18 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 63.20034788683561
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 2",
+        "bodies": 24,
+        "pairs": 276,
+        "clear": 229,
+        "touching": 0,
+        "interfering": 47,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 276
+        },
+        "closestPairKinds": {
+          "edge-edge": 169,
+          "vertex-face": 24,
+          "edge-face": 81,
+          "face-face": 2
+        },
+        "maxWitnessErrorMm": 2.1316282072803006e-14,
+        "maxDesignErrorMm": 0,
+        "widestBracketMm": 0.00013574141373595694,
+        "sampleChecks": 668816,
+        "minSampleSlackMm": -1.7763568394002505e-14,
+        "nearestSampleExcessMm": 0.016004387357946737,
+        "smallestGapMm": 0.020510636518212,
+        "placementErrorMm": 1.7852165294699933e-14,
+        "modelErrorMm": 0,
+        "seconds": 336.13
+      },
+      "pairs": [
+        {
+          "first": "s2.1 blind-hole plate",
+          "second": "s2.13 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1003.0733947549164
+        },
+        {
+          "first": "s2.1 blind-hole plate",
+          "second": "s2.17 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 188.28127438575916
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.2 stepped shaft",
+          "status": "clear",
+          "minimumDistanceMm": 0.6758226354076131,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.6757863848270207,
+            0.6758347209459403
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.15 counterbored plate",
+          "second": "s2.2 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 341.933839596486
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.3 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.9586790805985674
+        },
+        {
+          "first": "s2.6 slotted plate",
+          "second": "s2.3 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 80.37776305227703
+        },
+        {
+          "first": "s2.20 holed plate",
+          "second": "s2.3 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 72.83340704122594
+        },
+        {
+          "first": "s2.3 stepped shaft",
+          "second": "s2.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.9573406331920784
+        },
+        {
+          "first": "s2.22 boss plate",
+          "second": "s2.3 stepped shaft",
+          "status": "clear",
+          "minimumDistanceMm": 0.8618129035780797,
+          "method": "round",
+          "kind": "vertex-face",
+          "bracketMm": [
+            0.8618128941315532,
+            0.8618129320772632
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.5 counterbored plate",
+          "second": "s2.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 182.90838840454953
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.6 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 804.0517759525062
+        },
+        {
+          "first": "s2.7 pin",
+          "second": "s2.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.000015251115827481048
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.8 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 147.9873908964892
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 296.0908306321291
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.18 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1074.2662351341903
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.20 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1200.2388523657626
+        },
+        {
+          "first": "s2.21 slotted plate",
+          "second": "s2.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 378.14548753851744
+        },
+        {
+          "first": "s2.4 slotted plate",
+          "second": "s2.22 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 348.85765650433297
+        },
+        {
+          "first": "s2.5 counterbored plate",
+          "second": "s2.7 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 152.44461673040763
+        },
+        {
+          "first": "s2.8 stepped shaft",
+          "second": "s2.5 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 5.684615798983041
+        },
+        {
+          "first": "s2.5 counterbored plate",
+          "second": "s2.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 475.99410643211985
+        },
+        {
+          "first": "s2.18 filleted block",
+          "second": "s2.5 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 717.5771739476766
+        },
+        {
+          "first": "s2.20 holed plate",
+          "second": "s2.5 counterbored plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.4813725490195917,
+          "method": "round",
+          "kind": "vertex-face",
+          "bracketMm": [
+            0.4813725490196118,
+            0.4813725490196118
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.5 counterbored plate",
+          "second": "s2.21 slotted plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.08605960452744996,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.08605960452744292,
+            0.08605960452744292
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.22 boss plate",
+          "second": "s2.5 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.023383759703172375
+        },
+        {
+          "first": "s2.6 slotted plate",
+          "second": "s2.10 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 270.4840141258688
+        },
+        {
+          "first": "s2.13 filleted block",
+          "second": "s2.6 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 73.65118885531645
+        },
+        {
+          "first": "s2.6 slotted plate",
+          "second": "s2.20 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 780.1720144839085
+        },
+        {
+          "first": "s2.21 slotted plate",
+          "second": "s2.6 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 100.32773982506988
+        },
+        {
+          "first": "s2.6 slotted plate",
+          "second": "s2.22 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 15.257931820394077
+        },
+        {
+          "first": "s2.6 slotted plate",
+          "second": "s2.24 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 56.531143150891424
+        },
+        {
+          "first": "s2.7 pin",
+          "second": "s2.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 237.2708334772662
+        },
+        {
+          "first": "s2.18 filleted block",
+          "second": "s2.7 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 273.77489721321297
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.8 stepped shaft",
+          "status": "clear",
+          "minimumDistanceMm": 0.25089483728833095,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.2508944978640663,
+            0.2508948387073884
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.8 stepped shaft",
+          "second": "s2.18 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 144.65708333231026
+        },
+        {
+          "first": "s2.21 slotted plate",
+          "second": "s2.8 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 24.36467890153346
+        },
+        {
+          "first": "s2.8 stepped shaft",
+          "second": "s2.22 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 2.160334034595799
+        },
+        {
+          "first": "s2.14 pin",
+          "second": "s2.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 22.06107052725242
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.15 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 3.628425682446224
+        },
+        {
+          "first": "s2.18 filleted block",
+          "second": "s2.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1349.0762517494954
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.19 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 23.836807076390617
+        },
+        {
+          "first": "s2.9 slotted plate",
+          "second": "s2.23 tube",
+          "status": "clear",
+          "minimumDistanceMm": 0.020510636518212,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.02048567830364445,
+            0.02052534157828778
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.17 holed plate",
+          "second": "s2.10 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 115.36441753405647
+        },
+        {
+          "first": "s2.10 blind-hole plate",
+          "second": "s2.24 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.46177143941335114
+        },
+        {
+          "first": "s2.13 filleted block",
+          "second": "s2.17 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 85.99362210187346
+        },
+        {
+          "first": "s2.14 pin",
+          "second": "s2.18 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.7366339863593003
+        },
+        {
+          "first": "s2.15 counterbored plate",
+          "second": "s2.19 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 21.942050354877097
+        },
+        {
+          "first": "s2.24 pin",
+          "second": "s2.17 holed plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.8487457837940906,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.8487306468722469,
+            0.8487550665002501
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s2.18 filleted block",
+          "second": "s2.20 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.12802246339522594
+        },
+        {
+          "first": "s2.21 slotted plate",
+          "second": "s2.18 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 37.79371643908935
+        },
+        {
+          "first": "s2.18 filleted block",
+          "second": "s2.22 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 16.84366589235713
+        },
+        {
+          "first": "s2.21 slotted plate",
+          "second": "s2.20 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 99.36844547747157
+        },
+        {
+          "first": "s2.20 holed plate",
+          "second": "s2.22 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.02678033312219198
+        },
+        {
+          "first": "s2.22 boss plate",
+          "second": "s2.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 389.7686031697643
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 3",
+        "bodies": 24,
+        "pairs": 276,
+        "clear": 236,
+        "touching": 0,
+        "interfering": 40,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 275,
+          "flat": 1
+        },
+        "closestPairKinds": {
+          "edge-face": 78,
+          "edge-edge": 182,
+          "vertex-face": 13,
+          "face-face": 3
+        },
+        "maxWitnessErrorMm": 2.4868995751603507e-14,
+        "maxDesignErrorMm": 0,
+        "widestBracketMm": 0.00016841204043238633,
+        "sampleChecks": 656786,
+        "minSampleSlackMm": -2.1316282072803006e-14,
+        "nearestSampleExcessMm": 0.018572257609770215,
+        "smallestGapMm": 0.24869769748087542,
+        "placementErrorMm": 1.6280579355608324e-14,
+        "modelErrorMm": 0,
+        "seconds": 273.168
+      },
+      "pairs": [
+        {
+          "first": "s3.2 pin",
+          "second": "s3.1 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.7337820899376732
+        },
+        {
+          "first": "s3.6 blind-hole plate",
+          "second": "s3.1 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 157.42327638125545
+        },
+        {
+          "first": "s3.8 blind-hole plate",
+          "second": "s3.1 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 160.32740480464534
+        },
+        {
+          "first": "s3.1 blind-hole plate",
+          "second": "s3.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 254.94658067565592
+        },
+        {
+          "first": "s3.2 pin",
+          "second": "s3.6 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 156.80604206931707
+        },
+        {
+          "first": "s3.7 pin",
+          "second": "s3.2 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 5.192922178116498
+        },
+        {
+          "first": "s3.2 pin",
+          "second": "s3.8 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 187.92010985235748
+        },
+        {
+          "first": "s3.9 slotted plate",
+          "second": "s3.2 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 308.49401322030184
+        },
+        {
+          "first": "s3.2 pin",
+          "second": "s3.22 key",
+          "status": "clear",
+          "minimumDistanceMm": 0.24869769748087542,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.24867310557153233,
+            0.24870995786017702
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s3.23 block",
+          "second": "s3.2 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 40.16829724829319
+        },
+        {
+          "first": "s3.14 blind-hole plate",
+          "second": "s3.3 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 689.4251941333519
+        },
+        {
+          "first": "s3.3 blind-hole plate",
+          "second": "s3.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 282.7827205735608
+        },
+        {
+          "first": "s3.3 blind-hole plate",
+          "second": "s3.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 13.250350773925444
+        },
+        {
+          "first": "s3.4 block",
+          "second": "s3.12 key",
+          "status": "clear",
+          "minimumDistanceMm": 0.4848015377928015,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.4847929515325876,
+            0.48480631141997177
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s3.13 boss plate",
+          "second": "s3.4 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 146.00847602873807
+        },
+        {
+          "first": "s3.4 block",
+          "second": "s3.20 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 40.85084042216941
+        },
+        {
+          "first": "s3.4 block",
+          "second": "s3.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 161.70775367003196
+        },
+        {
+          "first": "s3.6 blind-hole plate",
+          "second": "s3.8 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 250.5666286849199
+        },
+        {
+          "first": "s3.9 slotted plate",
+          "second": "s3.6 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 270.73624347727275
+        },
+        {
+          "first": "s3.6 blind-hole plate",
+          "second": "s3.16 pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.2577319587628928,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.2577214951357085,
+            0.25773525814886966
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s3.23 block",
+          "second": "s3.6 blind-hole plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.6696717163001992,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.6696717163001947,
+            0.6696717163001947
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s3.8 blind-hole plate",
+          "second": "s3.7 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 109.22965149739227
+        },
+        {
+          "first": "s3.7 pin",
+          "second": "s3.9 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 244.59162835683674
+        },
+        {
+          "first": "s3.7 pin",
+          "second": "s3.23 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 465.781385811094
+        },
+        {
+          "first": "s3.9 slotted plate",
+          "second": "s3.8 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1258.2563702775312
+        },
+        {
+          "first": "s3.23 block",
+          "second": "s3.8 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 161.07897981795776
+        },
+        {
+          "first": "s3.9 slotted plate",
+          "second": "s3.23 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 309.52903369236594
+        },
+        {
+          "first": "s3.15 holed plate",
+          "second": "s3.10 stepped shaft",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 13.060730283951722
+        },
+        {
+          "first": "s3.11 tube",
+          "second": "s3.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 14.394174903196074
+        },
+        {
+          "first": "s3.12 key",
+          "second": "s3.20 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 68.2222988290619
+        },
+        {
+          "first": "s3.12 key",
+          "second": "s3.22 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 181.820994547767
+        },
+        {
+          "first": "s3.12 key",
+          "second": "s3.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 26.30844248102399
+        },
+        {
+          "first": "s3.17 tube",
+          "second": "s3.14 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 37.65198096828941
+        },
+        {
+          "first": "s3.19 holed plate",
+          "second": "s3.14 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 251.8766985336458
+        },
+        {
+          "first": "s3.21 slotted plate",
+          "second": "s3.14 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 135.17187820460424
+        },
+        {
+          "first": "s3.19 holed plate",
+          "second": "s3.16 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 2.5485851580120205
+        },
+        {
+          "first": "s3.17 tube",
+          "second": "s3.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 39.157279759250606
+        },
+        {
+          "first": "s3.18 tube",
+          "second": "s3.20 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.9047244137650259
+        },
+        {
+          "first": "s3.19 holed plate",
+          "second": "s3.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 338.51197574558034
+        },
+        {
+          "first": "s3.22 key",
+          "second": "s3.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 98.12718201943164
+        },
+        {
+          "first": "s3.20 counterbored plate",
+          "second": "s3.22 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.20763037645320703
+        },
+        {
+          "first": "s3.20 counterbored plate",
+          "second": "s3.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 17.262630881117335
+        },
+        {
+          "first": "s3.22 key",
+          "second": "s3.21 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 73.27176447582318
+        },
+        {
+          "first": "s3.22 key",
+          "second": "s3.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.1096046234117196
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 4",
+        "bodies": 24,
+        "pairs": 276,
+        "clear": 222,
+        "touching": 0,
+        "interfering": 54,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 273,
+          "flat": 3
+        },
+        "closestPairKinds": {
+          "edge-edge": 159,
+          "vertex-face": 32,
+          "face-face": 3,
+          "edge-face": 81,
+          "edge-through-face": 1
+        },
+        "maxWitnessErrorMm": 2.1316282072803006e-14,
+        "maxDesignErrorMm": 0,
+        "widestBracketMm": 0.00015515353098649598,
+        "sampleChecks": 562628,
+        "minSampleSlackMm": -1.7763568394002505e-14,
+        "nearestSampleExcessMm": 0.0916068119106466,
+        "smallestGapMm": 0.1173845567150454,
+        "placementErrorMm": 2.1683198553528097e-14,
+        "modelErrorMm": 0,
+        "seconds": 240.292
+      },
+      "pairs": [
+        {
+          "first": "s4.8 pin",
+          "second": "s4.1 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.10514091059728903
+        },
+        {
+          "first": "s4.1 key",
+          "second": "s4.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 51.56132110108075
+        },
+        {
+          "first": "s4.1 key",
+          "second": "s4.23 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 12.96401358291472
+        },
+        {
+          "first": "s4.2 holed plate",
+          "second": "s4.6 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 164.18080992047368
+        },
+        {
+          "first": "s4.11 block",
+          "second": "s4.2 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 439.9766619134362
+        },
+        {
+          "first": "s4.2 holed plate",
+          "second": "s4.14 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 46.33202424493242
+        },
+        {
+          "first": "s4.19 holed plate",
+          "second": "s4.2 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 51.69173857896114
+        },
+        {
+          "first": "s4.2 holed plate",
+          "second": "s4.20 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 23.97584622775853
+        },
+        {
+          "first": "s4.23 boss plate",
+          "second": "s4.2 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 3.1842847366840044
+        },
+        {
+          "first": "s4.2 holed plate",
+          "second": "s4.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 14.613732465563642
+        },
+        {
+          "first": "s4.4 slotted plate",
+          "second": "s4.3 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 114.4766772721273
+        },
+        {
+          "first": "s4.3 tube",
+          "second": "s4.17 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 93.84322769075807
+        },
+        {
+          "first": "s4.3 tube",
+          "second": "s4.21 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 132.7058325358739
+        },
+        {
+          "first": "s4.15 block",
+          "second": "s4.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 472.2590149938866
+        },
+        {
+          "first": "s4.17 slotted plate",
+          "second": "s4.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1409.2855986969673
+        },
+        {
+          "first": "s4.4 slotted plate",
+          "second": "s4.20 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 4.1023720091523215
+        },
+        {
+          "first": "s4.21 filleted block",
+          "second": "s4.4 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 485.71117988840984
+        },
+        {
+          "first": "s4.4 slotted plate",
+          "second": "s4.22 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 381.7521137925266
+        },
+        {
+          "first": "s4.6 blind-hole plate",
+          "second": "s4.5 boss plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.22471321664462343,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.22471321664461957,
+            0.22471321664461957
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.14 slotted plate",
+          "second": "s4.5 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 286.0453625882432
+        },
+        {
+          "first": "s4.18 block",
+          "second": "s4.5 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 10.196685231363874
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.5 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 3.376000249200734
+        },
+        {
+          "first": "s4.11 block",
+          "second": "s4.6 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 313.0096169496033
+        },
+        {
+          "first": "s4.6 blind-hole plate",
+          "second": "s4.14 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 76.640120112827
+        },
+        {
+          "first": "s4.6 blind-hole plate",
+          "second": "s4.18 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.01303356496160596
+        },
+        {
+          "first": "s4.6 blind-hole plate",
+          "second": "s4.20 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 79.35694636478189
+        },
+        {
+          "first": "s4.6 blind-hole plate",
+          "second": "s4.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 3.8080360719149535
+        },
+        {
+          "first": "s4.7 counterbored plate",
+          "second": "s4.9 holed plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.9816706560775438,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.9816706560775437,
+            0.9816706560775437
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.7 counterbored plate",
+          "second": "s4.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 91.94701759545461
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.7 counterbored plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.4249141341243487,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.42491413412434037,
+            0.42491413412434037
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.19 holed plate",
+          "second": "s4.8 pin",
+          "status": "clear",
+          "minimumDistanceMm": 0.6035095193150987,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.6034824343147274,
+            0.6035344796419913
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.10 holed plate",
+          "second": "s4.9 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 360.6060719140573
+        },
+        {
+          "first": "s4.12 tube",
+          "second": "s4.9 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 239.2290924888846
+        },
+        {
+          "first": "s4.9 holed plate",
+          "second": "s4.13 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 819.2260048874659
+        },
+        {
+          "first": "s4.9 holed plate",
+          "second": "s4.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 18.75218026165465
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.9 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 727.4616428452906
+        },
+        {
+          "first": "s4.13 slotted plate",
+          "second": "s4.10 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 546.2972902123437
+        },
+        {
+          "first": "s4.19 holed plate",
+          "second": "s4.10 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.3197491037820483
+        },
+        {
+          "first": "s4.23 boss plate",
+          "second": "s4.10 holed plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.21158615344872098,
+          "method": "round",
+          "kind": "vertex-face",
+          "bracketMm": [
+            0.211586153448723,
+            0.211586153448723
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.10 holed plate",
+          "second": "s4.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 512.898308783054
+        },
+        {
+          "first": "s4.12 tube",
+          "second": "s4.11 block",
+          "status": "clear",
+          "minimumDistanceMm": 0.1173845567150454,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.11737820758366664,
+            0.11739296028550478
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.18 block",
+          "second": "s4.11 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "flat",
+          "kind": "edge-through-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 69.59432476063675
+        },
+        {
+          "first": "s4.20 boss plate",
+          "second": "s4.11 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 20.28475874352423
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.11 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 29.074473199422872
+        },
+        {
+          "first": "s4.13 slotted plate",
+          "second": "s4.12 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.12601662753530743
+        },
+        {
+          "first": "s4.12 tube",
+          "second": "s4.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 4.843532852910022
+        },
+        {
+          "first": "s4.13 slotted plate",
+          "second": "s4.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 340.32385315162173
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.13 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1208.2661427541286
+        },
+        {
+          "first": "s4.15 block",
+          "second": "s4.14 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.2159549340939452
+        },
+        {
+          "first": "s4.14 slotted plate",
+          "second": "s4.18 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 34.093788477108646
+        },
+        {
+          "first": "s4.14 slotted plate",
+          "second": "s4.20 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 27.162125809082436
+        },
+        {
+          "first": "s4.14 slotted plate",
+          "second": "s4.24 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 93.1344979107572
+        },
+        {
+          "first": "s4.15 block",
+          "second": "s4.17 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 410.09699194696844
+        },
+        {
+          "first": "s4.15 block",
+          "second": "s4.21 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 51.72921250035386
+        },
+        {
+          "first": "s4.22 pin",
+          "second": "s4.15 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 569.586124857493
+        },
+        {
+          "first": "s4.17 slotted plate",
+          "second": "s4.21 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 55.75237316210282
+        },
+        {
+          "first": "s4.22 pin",
+          "second": "s4.17 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 668.2653192341369
+        },
+        {
+          "first": "s4.19 holed plate",
+          "second": "s4.23 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 313.42598377553077
+        },
+        {
+          "first": "s4.24 slotted plate",
+          "second": "s4.19 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 266.208389841762
+        },
+        {
+          "first": "s4.21 filleted block",
+          "second": "s4.20 boss plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.2544573654137565,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.2544403986793604,
+            0.2544630219333328
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s4.22 pin",
+          "second": "s4.21 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.14286280199415485
+        }
+      ]
+    },
+    {
+      "summary": {
+        "name": "random scene 5",
+        "bodies": 24,
+        "pairs": 276,
+        "clear": 231,
+        "touching": 0,
+        "interfering": 45,
+        "unresolved": 0,
+        "unsupported": 0,
+        "method": {
+          "round": 276
+        },
+        "closestPairKinds": {
+          "edge-face": 91,
+          "edge-edge": 156,
+          "vertex-face": 27,
+          "face-face": 2
+        },
+        "maxWitnessErrorMm": 1.5987211554602254e-14,
+        "maxDesignErrorMm": 0,
+        "widestBracketMm": 0.0001746328303671163,
+        "sampleChecks": 624856,
+        "minSampleSlackMm": -2.1316282072803006e-14,
+        "nearestSampleExcessMm": 0.02501505604620924,
+        "smallestGapMm": 0.4245523999817011,
+        "placementErrorMm": 1.7852165294699933e-14,
+        "modelErrorMm": 0,
+        "seconds": 296.797
+      },
+      "pairs": [
+        {
+          "first": "s5.2 block",
+          "second": "s5.1 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 186.68500317646328
+        },
+        {
+          "first": "s5.1 holed plate",
+          "second": "s5.7 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.22232898902030626
+        },
+        {
+          "first": "s5.1 holed plate",
+          "second": "s5.9 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 28.349132534318464
+        },
+        {
+          "first": "s5.10 filleted block",
+          "second": "s5.1 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 38.73909841713853
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.1 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 26.954344300412632
+        },
+        {
+          "first": "s5.16 tube",
+          "second": "s5.1 holed plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.8069942563420934,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.8069826213015907,
+            0.8069951762569046
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s5.1 holed plate",
+          "second": "s5.17 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.3825780041264475
+        },
+        {
+          "first": "s5.18 slotted plate",
+          "second": "s5.1 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.839459430965064
+        },
+        {
+          "first": "s5.1 holed plate",
+          "second": "s5.19 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 10.072584621798354
+        },
+        {
+          "first": "s5.9 counterbored plate",
+          "second": "s5.2 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 51.14580096262822
+        },
+        {
+          "first": "s5.2 block",
+          "second": "s5.10 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 179.32800659493725
+        },
+        {
+          "first": "s5.11 holed plate",
+          "second": "s5.2 block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 285.4815956353487
+        },
+        {
+          "first": "s5.2 block",
+          "second": "s5.14 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 406.024984360717
+        },
+        {
+          "first": "s5.2 block",
+          "second": "s5.18 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 59.02176513943843
+        },
+        {
+          "first": "s5.2 block",
+          "second": "s5.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 98.69210780947546
+        },
+        {
+          "first": "s5.23 blind-hole plate",
+          "second": "s5.4 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 140.72465415490095
+        },
+        {
+          "first": "s5.8 boss plate",
+          "second": "s5.5 key",
+          "status": "clear",
+          "minimumDistanceMm": 0.6828205128205115,
+          "method": "round",
+          "kind": "vertex-face",
+          "bracketMm": [
+            0.6828205128205004,
+            0.6828205128205069
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s5.5 key",
+          "second": "s5.15 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 21.06800434975176
+        },
+        {
+          "first": "s5.13 tube",
+          "second": "s5.6 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 138.052135849929
+        },
+        {
+          "first": "s5.6 counterbored plate",
+          "second": "s5.22 pin",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 270.08141611741166
+        },
+        {
+          "first": "s5.7 slotted plate",
+          "second": "s5.21 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 495.9567529206488
+        },
+        {
+          "first": "s5.7 slotted plate",
+          "second": "s5.23 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 12.304840719356118
+        },
+        {
+          "first": "s5.11 holed plate",
+          "second": "s5.8 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 415.4090528404442
+        },
+        {
+          "first": "s5.13 tube",
+          "second": "s5.8 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 75.99575352240473
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.9 counterbored plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.9781388541396151,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.9781388541395976,
+            0.9781388541395976
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s5.18 slotted plate",
+          "second": "s5.9 counterbored plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 26.23731444567185
+        },
+        {
+          "first": "s5.11 holed plate",
+          "second": "s5.10 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 370.9597376756296
+        },
+        {
+          "first": "s5.13 tube",
+          "second": "s5.10 filleted block",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 12.385870453407328
+        },
+        {
+          "first": "s5.10 filleted block",
+          "second": "s5.14 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 213.98358211672544
+        },
+        {
+          "first": "s5.17 tube",
+          "second": "s5.10 filleted block",
+          "status": "clear",
+          "minimumDistanceMm": 0.4245523999817011,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0.42454357157677186,
+            0.4245531212475118
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s5.10 filleted block",
+          "second": "s5.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 140.63378342570994
+        },
+        {
+          "first": "s5.11 holed plate",
+          "second": "s5.13 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 289.0744481082488
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.11 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 81.67727867485391
+        },
+        {
+          "first": "s5.24 boss plate",
+          "second": "s5.11 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 1.818803860987826
+        },
+        {
+          "first": "s5.12 blind-hole plate",
+          "second": "s5.16 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 7.973149157255732
+        },
+        {
+          "first": "s5.12 blind-hole plate",
+          "second": "s5.18 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 82.01604296320238
+        },
+        {
+          "first": "s5.12 blind-hole plate",
+          "second": "s5.20 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 116.64266717935021
+        },
+        {
+          "first": "s5.22 pin",
+          "second": "s5.13 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "face-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 9.317296335306951
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.16 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 175.24331591576606
+        },
+        {
+          "first": "s5.17 tube",
+          "second": "s5.14 slotted plate",
+          "status": "clear",
+          "minimumDistanceMm": 0.7786315115909495,
+          "method": "round",
+          "kind": "edge-edge",
+          "bracketMm": [
+            0.7786313285349046,
+            0.7786329900414727
+          ],
+          "kernel": "no-volumetric-interference"
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.18 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.042289126994931446
+        },
+        {
+          "first": "s5.14 slotted plate",
+          "second": "s5.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.024748123125410998
+        },
+        {
+          "first": "s5.24 boss plate",
+          "second": "s5.15 holed plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 241.1476452830769
+        },
+        {
+          "first": "s5.16 tube",
+          "second": "s5.18 slotted plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 29.93780948892139
+        },
+        {
+          "first": "s5.16 tube",
+          "second": "s5.24 boss plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.00013216809151973542
+        },
+        {
+          "first": "s5.17 tube",
+          "second": "s5.19 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 85.64558560611282
+        },
+        {
+          "first": "s5.20 key",
+          "second": "s5.17 tube",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 2.267752962680242
+        },
+        {
+          "first": "s5.18 slotted plate",
+          "second": "s5.20 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.13641333793531832
+        },
+        {
+          "first": "s5.20 key",
+          "second": "s5.19 key",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 0.20367982539907717
+        },
+        {
+          "first": "s5.21 holed plate",
+          "second": "s5.23 blind-hole plate",
+          "status": "interfering",
+          "minimumDistanceMm": 0,
+          "method": "round",
+          "kind": "edge-face",
+          "bracketMm": [
+            0,
+            0
+          ],
+          "kernel": "interfere",
+          "overlapVolumeMm3": 4.208926866567513
+        }
+      ]
+    }
+  ],
+  "failures": [],
+  "mutations": 769,
+  "completedAt": "2026-11-29T03:28:50.138Z",
+  "ok": true
+}

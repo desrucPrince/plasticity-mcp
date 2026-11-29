@@ -1,0 +1,26 @@
+{
+  "family": "pin-in-hole",
+  "firstSeed": 10001,
+  "lastSeed": 12000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 2000,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "apart": 1593,
+    "surfaces-in-contact": 407
+  },
+  "closestPairKind": {
+    "edge-face": 1868,
+    "face-face": 130,
+    "edge-edge": 2
+  },
+  "maxAbsErrorMm": 1.1060076465785329e-13,
+  "maxAbsErrorSeed": 11425,
+  "maxBracketWidthMm": 0.001797517123332224,
+  "apartByBracket": 1554,
+  "smallestGapMm": 0.0009765624999257852,
+  "seconds": 128.05,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}

@@ -1,0 +1,25 @@
+{
+  "family": "pin-over-plate",
+  "firstSeed": 6001,
+  "lastSeed": 8000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 2000,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "apart": 1561,
+    "surfaces-in-contact": 439
+  },
+  "closestPairKind": {
+    "edge-face": 1928,
+    "face-face": 72
+  },
+  "maxAbsErrorMm": 1.1013412404281553e-13,
+  "maxAbsErrorSeed": 7149,
+  "maxBracketWidthMm": 5.950795411990839e-14,
+  "apartByBracket": 1561,
+  "smallestGapMm": 0.0009765624998900845,
+  "seconds": 6.415,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}

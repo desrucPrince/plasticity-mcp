@@ -1,0 +1,27 @@
+{
+  "family": "pin-and-block",
+  "firstSeed": 1,
+  "lastSeed": 2000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 2000,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "apart": 1611,
+    "surfaces-in-contact": 389
+  },
+  "closestPairKind": {
+    "edge-face": 1402,
+    "vertex-face": 353,
+    "edge-edge": 220,
+    "face-face": 25
+  },
+  "maxAbsErrorMm": 8.570921750106208e-14,
+  "maxAbsErrorSeed": 1967,
+  "maxBracketWidthMm": 0.001622810383006268,
+  "apartByBracket": 1611,
+  "smallestGapMm": 0.0009765624999336313,
+  "seconds": 55.595,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}

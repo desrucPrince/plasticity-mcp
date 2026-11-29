@@ -1,0 +1,302 @@
+{
+  "casesPerMutantLimit": 3600,
+  "mutants": [
+    {
+      "name": "no-vertex-face",
+      "defect": "vertices are not tested against faces",
+      "killed": true,
+      "by": {
+        "family": "random-round",
+        "seed": 5,
+        "failure": "distance 0.16053408171358613 is above the inner-polygon bound 0.09305623491524972"
+      },
+      "casesRun": 59
+    },
+    {
+      "name": "no-arc-samples-on-faces",
+      "defect": "sample points of arcs are not tested against faces (families of equally near pairs)",
+      "killed": true,
+      "by": {
+        "family": "pin-over-plate",
+        "seed": 1,
+        "failure": "distance 56.23327380977569 differs from the constructed 0 by 56.23327380977569"
+      },
+      "casesRun": 2
+    },
+    {
+      "name": "no-edge-ends",
+      "defect": "the ends of an edge are not tested against the other edge",
+      "killed": true,
+      "by": {
+        "family": "aligned-round",
+        "seed": 110,
+        "failure": "swapped order gives 22.602550547655543, not 22.5764967550523"
+      },
+      "casesRun": 1320
+    },
+    {
+      "name": "no-arc-critical-points",
+      "defect": "points inside an arc are not tested against the other edge",
+      "killed": true,
+      "by": {
+        "family": "rim-near-axis",
+        "seed": 1,
+        "failure": "distance 10.829140414356168 is above the inner-polygon bound 6.335155143841264"
+      },
+      "casesRun": 10
+    },
+    {
+      "name": "no-line-line",
+      "defect": "two straight edges are not compared",
+      "killed": true,
+      "by": {
+        "family": "random-round",
+        "seed": 1,
+        "failure": "tool threw: no closest feature pair was found"
+      },
+      "casesRun": 11
+    },
+    {
+      "name": "no-edge-face",
+      "defect": "points inside an edge are not tested against the inside of a face",
+      "killed": true,
+      "by": {
+        "family": "bar-across-pin",
+        "seed": 1,
+        "failure": "distance 9.037729782120454 differs from the constructed 7.328125 by 1.7096047821204543"
+      },
+      "casesRun": 5
+    },
+    {
+      "name": "no-face-face",
+      "defect": "points inside two faces are not tested",
+      "killed": true,
+      "by": {
+        "family": "two-pins",
+        "seed": 1,
+        "failure": "distance 11.191412836737689 differs from the constructed 10.984375 by 0.2070378367376886"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "no-skew-perpendicular",
+      "defect": "the common perpendicular of two skew cylinders is not tested",
+      "killed": true,
+      "by": {
+        "family": "two-pins",
+        "seed": 1,
+        "failure": "distance 11.191412836737689 differs from the constructed 10.984375 by 0.2070378367376886"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "no-plane-cylinder-crossing",
+      "defect": "a cylinder that crosses a plane face away from every edge is not found",
+      "killed": true,
+      "by": {
+        "family": "pin-through",
+        "seed": 1,
+        "failure": "the bodies overlap but the tool says apart by 12.127281253475852"
+      },
+      "casesRun": 8
+    },
+    {
+      "name": "no-cylinder-cylinder-crossing",
+      "defect": "two cylinders that cross away from every edge are not found",
+      "killed": true,
+      "by": {
+        "family": "pin-through",
+        "seed": 3,
+        "failure": "the bodies overlap but the tool says apart by 6.041486484184851"
+      },
+      "casesRun": 32
+    },
+    {
+      "name": "no-containment",
+      "defect": "a body inside the other is reported as apart",
+      "killed": true,
+      "by": {
+        "family": "nested",
+        "seed": 1,
+        "failure": "the bodies overlap but the tool says apart by 6.54804714168543"
+      },
+      "casesRun": 7
+    },
+    {
+      "name": "parity-inverted",
+      "defect": "inside and outside are swapped",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 1,
+        "failure": "expected relation apart, tool says first-inside-second"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "containment-ignores-cylinders",
+      "defect": "rays do not count crossings of cylinder faces",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 2,
+        "failure": "tool threw: first body: ray tests disagree, so the boundary does not enclose a volume"
+      },
+      "casesRun": 18
+    },
+    {
+      "name": "cylinder-face-ignores-angle",
+      "defect": "a cylinder face is taken as the full ring between its circles",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 2,
+        "failure": "distance 0 differs from the constructed 1.28125 by 1.28125"
+      },
+      "casesRun": 18
+    },
+    {
+      "name": "cylinder-face-untrimmed",
+      "defect": "the nearest point on a cylinder counts even when it is off the face",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 1,
+        "failure": "distance 0 differs from the constructed 0.25 by 0.25"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "plane-face-ignores-arcs",
+      "defect": "round boundaries of a planar face are ignored in the trim test",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 1,
+        "failure": "distance 0 differs from the constructed 0.25 by 0.25"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "arc-wrong-way-round",
+      "defect": "an arc is taken as the other part of its circle",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 1,
+        "failure": "distance 0 differs from the constructed 0.25 by 0.25"
+      },
+      "casesRun": 6
+    },
+    {
+      "name": "arc-untrimmed",
+      "defect": "the nearest point on an arc is taken on its whole circle",
+      "killed": true,
+      "by": {
+        "family": "key-in-slot",
+        "seed": 6,
+        "failure": "distance 0.8193643076840599 differs from the constructed 0.953125 by 0.13376069231594012"
+      },
+      "casesRun": 66
+    },
+    {
+      "name": "no-line-cylinder-approach",
+      "defect": "the point of a straight edge nearest to a cylinder axis is not tested",
+      "killed": true,
+      "by": {
+        "family": "bar-across-pin",
+        "seed": 1,
+        "failure": "distance 9.037729782120454 differs from the constructed 7.328125 by 1.7096047821204543"
+      },
+      "casesRun": 5
+    },
+    {
+      "name": "no-arc-plane-extremes",
+      "defect": "the highest and lowest points of an arc over a plane are not tested",
+      "killed": true,
+      "by": {
+        "family": "aligned-round",
+        "seed": 22,
+        "failure": "distance 4.852294150305014 is above the inner-polygon bound 4.712727627960064"
+      },
+      "casesRun": 264
+    },
+    {
+      "name": "no-arc-cylinder-approach",
+      "defect": "the points of an arc nearest to a cylinder axis are not tested",
+      "killed": true,
+      "by": {
+        "family": "tilted-shaft",
+        "seed": 1,
+        "failure": "distance 0.045904612460928244 is above the inner-polygon bound 0.045904595692025874"
+      },
+      "casesRun": 9
+    },
+    {
+      "name": "root-bound-too-small-line",
+      "defect": "the root search discards intervals with a bound that is too small (arc against line)",
+      "killed": true,
+      "by": {
+        "family": "tilted-shaft",
+        "seed": 1,
+        "failure": "distance 0.045904612460928244 is above the inner-polygon bound 0.045904595692025874"
+      },
+      "casesRun": 9
+    },
+    {
+      "name": "root-bound-too-small-circle",
+      "defect": "the root search discards intervals with a bound that is too small (arc against arc)",
+      "killed": true,
+      "by": {
+        "family": "rim-near-axis",
+        "seed": 1,
+        "failure": "distance 10.829140414356168 is above the inner-polygon bound 6.335155143841264"
+      },
+      "casesRun": 10
+    },
+    {
+      "name": "coarse-roots",
+      "defect": "a root is located to 1e-4 rad only",
+      "killed": true,
+      "by": {
+        "family": "rim-near-axis",
+        "seed": 10,
+        "failure": "slid by 0.999 of 1.0269267722360307: distance 0.0010269287897688374, expected 0.0010269267722360317"
+      },
+      "casesRun": 118
+    },
+    {
+      "name": "face-face-unprojected",
+      "defect": "a point inside two faces is measured where the formula put it, not on the faces",
+      "killed": true,
+      "by": {
+        "family": "two-pins",
+        "seed": 1,
+        "failure": "distance 0 differs from the constructed 10.984375 by 10.984375"
+      },
+      "casesRun": 3
+    },
+    {
+      "name": "arc-arc-weak-search",
+      "defect": "two arcs are searched along the first arc only, and a run of surviving intervals gives one root only",
+      "killed": true,
+      "by": {
+        "family": "rim-near-axis",
+        "seed": 163,
+        "failure": "slid by 0.999 of 6.018649342258249: distance 0.1484726588095357, expected 0.006018649342258255"
+      },
+      "casesRun": 1954
+    },
+    {
+      "name": "contact-tolerance-wide",
+      "defect": "gaps below 0.01 mm count as contact",
+      "killed": true,
+      "by": {
+        "family": "two-pins",
+        "seed": 6,
+        "failure": "expected relation apart, tool says surfaces-in-contact"
+      },
+      "casesRun": 63
+    }
+  ]
+}

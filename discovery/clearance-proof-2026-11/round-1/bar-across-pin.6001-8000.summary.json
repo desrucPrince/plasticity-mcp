@@ -1,0 +1,25 @@
+{
+  "family": "bar-across-pin",
+  "firstSeed": 6001,
+  "lastSeed": 8000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 2000,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "apart": 1612,
+    "surfaces-in-contact": 388
+  },
+  "closestPairKind": {
+    "edge-face": 1944,
+    "face-face": 56
+  },
+  "maxAbsErrorMm": 7.993605777301127e-14,
+  "maxAbsErrorSeed": 6141,
+  "maxBracketWidthMm": 4.1744385725905886e-14,
+  "apartByBracket": 1612,
+  "smallestGapMm": 0.000976562499929903,
+  "seconds": 13.747,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}

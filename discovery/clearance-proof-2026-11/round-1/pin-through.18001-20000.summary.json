@@ -1,0 +1,23 @@
+{
+  "family": "pin-through",
+  "firstSeed": 18001,
+  "lastSeed": 20000,
+  "cases": 2000,
+  "passed": 2000,
+  "failed": 0,
+  "withConstructedTruth": 2000,
+  "bracketSegments": 256,
+  "toolRelation": {
+    "surfaces-in-contact": 2000
+  },
+  "closestPairKind": {
+    "face-face": 2000
+  },
+  "maxAbsErrorMm": 0,
+  "maxAbsErrorSeed": 0,
+  "maxBracketWidthMm": 0,
+  "apartByBracket": 0,
+  "smallestGapMm": null,
+  "seconds": 72.004,
+  "tool": "/Users/neocortez/Projects/plasticity-mcp-clearance/src/plasticity/body-clearance-round.ts"
+}
