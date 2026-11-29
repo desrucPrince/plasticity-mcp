@@ -2429,6 +2429,15 @@ export function mixedG2Sample(k1: number | null | undefined, k2: number | null |
   return { verdict: "fail", relative: null, absDifferencePerMm: null, fallback: true };
 }
 
+export function g2Utilization(samples: Array<{ relative: number | null; absDifferencePerMm: number | null }>, tolerances: { relativeCurvature: number; absoluteCurvaturePerMm: number }): number | null {
+  const used = samples.map((sample) => {
+    const byRelative = typeof sample.relative === "number" ? sample.relative / tolerances.relativeCurvature : Number.POSITIVE_INFINITY;
+    const byAbsolute = typeof sample.absDifferencePerMm === "number" ? sample.absDifferencePerMm / tolerances.absoluteCurvaturePerMm : Number.POSITIVE_INFINITY;
+    const value = Math.min(byRelative, byAbsolute);
+    return Number.isFinite(value) ? value : null;
+  });
+  return finiteMax(used);
+}
 export type G2Status = "measured" | "partly-flat" | "flat-across";
 export interface G2Block {
   status: G2Status;
@@ -2441,6 +2450,12 @@ export interface G2Block {
   failingSampleCount: number;
   /** Interior samples without both curvatures, judged by the native relative value alone. */
   curvatureMissingSampleCount: number;
+  /**
+   * How much of the mixed G2 tolerance the worst interior sample uses: max over samples of
+   * min(relative / relativeTolerance, |k1 - k2| / absoluteTolerance). Below 1 passes; 0.5 means half the tolerance.
+   * Unlike interiorRelMaxMeasured it is not inflated where both curvatures cross zero (an inflection along the edge).
+   */
+  utilization: number | null;
 }
 export interface CurvatureAcrossSummary { side1MaxAbsPerMm: number | null; side2MaxAbsPerMm: number | null; interiorMaxAbsDifferencePerMm: number | null; flatSamples: number; measurableSamples: number }
 export type NativeMaximumLevel = "G0" | "G1" | "G2";
@@ -2571,6 +2586,7 @@ export function continuityGateSummary(samples: ContinuityGateSamples, native: Co
     measurableSampleCount: measurable.length,
     failingSampleCount,
     curvatureMissingSampleCount: interior.filter((sample) => sample.fallback).length,
+    utilization: g2Utilization(interior, tolerances),
   };
   const side = (values: Array<number | null> | undefined) => (values ? finiteMax(values.map((value) => (typeof value === "number" ? Math.abs(value) : null))) : null);
   const curvatureAcross: CurvatureAcrossSummary = {
@@ -2719,7 +2735,7 @@ export function matchContinuityPlan(plan: ContinuityPlanItem[], edges: Continuit
   return matches;
 }
 
-export interface ContinuityPlanEdgeResult { edgeId: string; achieved: string; pass: boolean; normalAngleDegInteriorMax: number | null; normalAngleDegInteriorMin: number | null; relCurvatureInteriorMax: number | null; g2Status: G2Status | null; reason?: string }
+export interface ContinuityPlanEdgeResult { edgeId: string; achieved: string; pass: boolean; normalAngleDegInteriorMax: number | null; normalAngleDegInteriorMin: number | null; relCurvatureInteriorMax: number | null; absCurvatureDifferenceInteriorMaxPerMm?: number | null; g2Utilization?: number | null; g2Status: G2Status | null; reason?: string }
 export interface ContinuityPlanItemResult { name: string; index: number; target: ContinuityPlanTarget; region: "interior" | "all"; matched: number; pass: boolean; reason?: string; edges: ContinuityPlanEdgeResult[] }
 export interface ContinuityPlanFailure { item: string; itemIndex: number; edgeId: string | null; target: ContinuityPlanTarget; achieved: string | null; reason: string }
 export interface ContinuityPlanResult { pass: boolean; firstFailure: ContinuityPlanFailure | null; items: ContinuityPlanItemResult[]; unmatchedTwoFaceEdges: number; seamEdgesNotChecked: { count: number; edgeIds: string[] } }
@@ -2737,6 +2753,8 @@ export function evaluatePlanEdge(item: ContinuityPlanItem, edgeId: string, gate:
     normalAngleDegInteriorMax: gate?.normalAngleInteriorMaxDeg ?? null,
     normalAngleDegInteriorMin: gate?.normalAngleInteriorMinDeg ?? null,
     relCurvatureInteriorMax: gate?.g2.interiorRelMaxMeasured ?? null,
+    absCurvatureDifferenceInteriorMaxPerMm: gate?.g2.interiorAbsDifferenceMaxPerMm ?? null,
+    g2Utilization: gate?.g2.utilization ?? null,
     g2Status: gate?.g2.status ?? null,
     ...(reason !== undefined ? { reason } : {}),
   });

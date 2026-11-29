@@ -4,6 +4,8 @@ import { test } from "node:test";
 
 import {
   continuityGateSummary,
+  g2Utilization,
+  mixedG2Sample as mixedForUtilization,
   continuityPlanFailureMessage,
   curvatureRangeSlice,
   continuitySampleSummary,
@@ -499,4 +501,18 @@ test("follow-up 3 wiring: nativeMaximumChecks reads each need's +-2 mm window fr
   assert.deepEqual([empty!.agrees, empty!.overrides], [false, false]);
   assert.match(empty!.error!, /read no points/);
   assert.deepEqual([good!.agrees, good!.overrides, good!.error], [false, true, undefined]);
+});
+
+test("g2Utilization: near an inflection it reads the absolute term, a real mismatch stays far over 1", () => {
+  const tol = { relativeCurvature: 0.05, absoluteCurvaturePerMm: 0.001 };
+  const s = (k1: number, k2: number) => mixedForUtilization(k1, k2, tol.relativeCurvature, tol.absoluteCurvaturePerMm);
+  // Live speaker flank/shell at face length +10 %: both sides ~1e-5 /mm (an inflection), relative 0.11, |dk| 2.6e-6.
+  const inflection = g2Utilization([s(1.0e-5, 1.26e-5)], tol)!;
+  assert.ok(inflection < 0.01, String(inflection));
+  // The old speaker flank/side ripple: 0.077 against 0.0019 /mm.
+  assert.ok(g2Utilization([s(0.077, 0.0019)], tol)! > 15);
+  // Equal curvatures use nothing; the worst sample decides.
+  assert.equal(g2Utilization([s(0.02, 0.02)], tol), 0);
+  assert.ok(Math.abs(g2Utilization([s(0.02, 0.02), s(0.021, 0.02)], tol)! - Math.min((0.001 / 0.041) / 0.05, 0.001 / 0.001)) < 1e-9);
+  assert.equal(g2Utilization([], tol), null);
 });

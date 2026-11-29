@@ -1754,12 +1754,16 @@ while 0.077 against 0.0019, R5 against R10 (0.2/0.1) and a plane against R5
 (0/0.2) fail. Per edge:
 - `curvatureAcross { side1MaxAbsPerMm, side2MaxAbsPerMm, interiorMaxAbsDifferencePerMm, flatSamples, measurableSamples }`:
   side maxima and the two counts over all samples, the difference over samples 5..94.
-- `g2 { status, interiorRelMaxMeasured, interiorAbsDifferenceMaxPerMm, flatSampleCount, measurableSampleCount, failingSampleCount, curvatureMissingSampleCount }`
+- `g2 { status, interiorRelMaxMeasured, interiorAbsDifferenceMaxPerMm, flatSampleCount, measurableSampleCount, failingSampleCount, curvatureMissingSampleCount, utilization }`
   over samples 5..94. `status` is `measured` (no sample passes only by the
   absolute term), `flat-across` (every sample does and none fails) or
   `partly-flat`. `interiorRelMaxMeasured` is the largest relative mismatch
   over the samples that the relative test decides (null when all are flat).
-  `interiorAbsDifferenceMaxPerMm` is always given.
+  `interiorAbsDifferenceMaxPerMm` is always given. `utilization` is the share of the mixed G2 tolerance the worst
+  interior sample uses, max over samples of min(relative / relativeCurvatureTolerance, |k1 - k2| /
+  absoluteCurvatureTolerancePerMm): below 1 passes. Use it as the G2 margin; `interiorRelMaxMeasured` alone reads high
+  where both curvatures cross zero along the edge (an inflection) although |k1 - k2| is tiny. Plan edge rows carry it
+  as `g2Utilization`, with `absCurvatureDifferenceInteriorMaxPerMm`.
 - `effectiveClass` (report; `effectiveContinuity` in analyze, which spells a
   gap `discontinuous`): G0 and G1 on every sample and the native maxima, G2 by
   the mixed rule on every sample and the native G2 maximum (judged with the
