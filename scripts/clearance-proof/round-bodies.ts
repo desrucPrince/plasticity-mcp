@@ -169,3 +169,48 @@ export function stadiumLoop(x0: number, x1: number, y: number, r: number, hole: 
 }
 
 export function circleLoop(centre: Point2, radius: number, hole: boolean): Loop { return { circle: { centre, radius, ccw: !hole } }; }
+
+/** Points spread over the whole boundary of a prism: its side walls, and its two end faces. For sampled checks. */
+export function prismSamples(prism: Prism, pose: Pose, perLoop: number, levels: number): Vector3[] {
+  const out: Vector3[] = [];
+  const outlines: Point2[][] = prism.loops.map((loop) => {
+    const points: Point2[] = [];
+    if ("circle" in loop) { for (let index = 0; index < perLoop; index += 1) { const angle = (2 * Math.PI * index) / perLoop; points.push([loop.circle.centre[0] + loop.circle.radius * Math.cos(angle), loop.circle.centre[1] + loop.circle.radius * Math.sin(angle)]); } return points; }
+    const share = Math.max(2, Math.floor(perLoop / loop.corners.length));
+    loop.corners.forEach((corner, index) => {
+      const next = loop.corners[(index + 1) % loop.corners.length]!;
+      for (let step = 0; step < share; step += 1) {
+        const t = step / share;
+        if (!corner.arc) { points.push([corner.at[0] + (next.at[0] - corner.at[0]) * t, corner.at[1] + (next.at[1] - corner.at[1]) * t]); continue; }
+        const { centre, ccw } = corner.arc;
+        const radius = Math.hypot(corner.at[0] - centre[0], corner.at[1] - centre[1]);
+        const from = Math.atan2(corner.at[1] - centre[1], corner.at[0] - centre[0]);
+        const to = Math.atan2(next.at[1] - centre[1], next.at[0] - centre[0]);
+        const span = ((ccw ? to - from : from - to) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) || 2 * Math.PI;
+        const angle = from + (ccw ? span : -span) * t;
+        points.push([centre[0] + radius * Math.cos(angle), centre[1] + radius * Math.sin(angle)]);
+      }
+    });
+    return points;
+  });
+  for (const outline of outlines) for (const point of outline) for (let level = 0; level <= levels; level += 1) out.push(place(pose, [point[0], point[1], prism.z0 + ((prism.z1 - prism.z0) * level) / levels]));
+  // End faces: a grid over the outline's box, kept where it is in the material (even-odd over the sampled outlines).
+  const all = outlines.flat();
+  const min: Point2 = [Math.min(...all.map((p) => p[0])), Math.min(...all.map((p) => p[1]))]; const max: Point2 = [Math.max(...all.map((p) => p[0])), Math.max(...all.map((p) => p[1]))];
+  const inside = (x: number, y: number): boolean => {
+    let odd = false;
+    for (const outline of outlines) for (let index = 0; index < outline.length; index += 1) {
+      const a = outline[index]!; const b = outline[(index + 1) % outline.length]!;
+      if ((a[1] > y) !== (b[1] > y) && x < a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1])) odd = !odd;
+    }
+    return odd;
+  };
+  const cells = Math.max(4, Math.round(Math.sqrt(perLoop * 2)));
+  for (let i = 0; i < cells; i += 1) for (let j = 0; j < cells; j += 1) {
+    const x = min[0] + ((max[0] - min[0]) * (i + 0.5)) / cells; const y = min[1] + ((max[1] - min[1]) * (j + 0.5)) / cells;
+    // The outlines are sampled polygons: keep a point only when it is clear of them, so that it is surely on the face.
+    const margin = 0.05;
+    if ([[0, 0], [margin, 0], [-margin, 0], [0, margin], [0, -margin]].every(([dx, dy]) => inside(x + dx!, y + dy!))) out.push(place(pose, [x, y, prism.z0]), place(pose, [x, y, prism.z1]));
+  }
+  return out;
+}

@@ -14,6 +14,7 @@ import {
   type PreparedClearanceBody,
   type Vector3,
 } from "./body-clearance.ts";
+import { measurePreparedRoundClearance, prepareRoundBody, type PreparedRoundBody, type RoundBodyInput } from "./body-clearance-round.ts";
 import type { PlasticityRuntime, RuntimeState } from "./runtime.ts";
 
 export type BodyClearanceStatus = "clear" | "touching" | "interfering" | "contact-unresolved" | "unsupported";
@@ -26,7 +27,9 @@ export interface BodyClearancePairEvidence extends BodyInterferencePair {
   surfaceDistanceMm?: number;
   closestPointsMm?: { first: Vector3; second: Vector3 };
   closestFeatures?: { first: ClearanceFeature; second: ClearanceFeature };
-  closestPairKind?: PolyhedronClearance["closestPairKind"];
+  closestPairKind?: string;
+  /** flat: both bodies have planar faces and straight edges only (exact feature pairs). round: a body has cylinder faces or circular edges (critical points, solved in doubles). */
+  method?: "flat" | "round";
   /** Present when minimumClearanceMm was given and the status is clear, touching or interfering. */
   meetsMinimumClearance?: boolean;
   reasons: string[];
@@ -39,7 +42,7 @@ export interface BodyClearanceEvidence {
   documentToken: string;
   revision: string;
   measurementSource: "native-brep";
-  method: "flat-faced-solids-closest-feature-pairs";
+  method: "flat-faced-solids-closest-feature-pairs" | "plane-and-cylinder-solids-critical-points";
   contactToleranceMm: number;
   minimumClearanceMm?: number;
   pairs: BodyClearancePairEvidence[];
@@ -83,7 +86,7 @@ export async function measureBodyClearance(
     documentToken: state.documentToken,
     revision: state.revision,
     measurementSource: "native-brep",
-    method: "flat-faced-solids-closest-feature-pairs",
+    method: results.some((pair) => pair.method === "round") ? "plane-and-cylinder-solids-critical-points" : "flat-faced-solids-closest-feature-pairs",
     contactToleranceMm: CONTACT_TOLERANCE_MM,
     ...(options.minimumClearanceMm !== undefined ? { minimumClearanceMm: options.minimumClearanceMm } : {}),
     pairs: results,
@@ -104,25 +107,50 @@ export function measureBodyClearancePairs(state: RuntimeState, pairs: BodyInterf
     seen.add(key);
     if (!bodies.has(pair.firstBodyId) || !bodies.has(pair.secondBodyId)) throw new Error(`Unknown current body in clearance pair: ${key}`);
   }
-  const prepared = new Map<number, PreparedClearanceBody | { reason: string }>();
-  const prepare = (id: number): PreparedClearanceBody | { reason: string } => {
-    let entry = prepared.get(id);
+  // A body with planar faces and straight edges only takes the flat path. A body that also has cylinder faces and
+  // circular edges takes the round path, and so does a flat body when it is paired with such a body.
+  const flat = new Map<number, PreparedClearanceBody | { reason: string; curved: boolean }>();
+  const round = new Map<number, PreparedRoundBody | { reason: string }>();
+  const prepareFlat = (id: number): PreparedClearanceBody | { reason: string; curved: boolean } => {
+    let entry = flat.get(id);
     if (!entry) {
       try { entry = prepareClearanceBody(clearanceInputFromBody(bodies.get(id)!), `body ${id}`); } catch (error) {
         if (!(error instanceof UnsupportedClearanceBody)) throw error;
+        entry = { reason: `${error.reason}: ${error.message}`, curved: error.reason === "curved-face" || error.reason === "curved-edge" };
+      }
+      flat.set(id, entry);
+    }
+    return entry;
+  };
+  const prepareRound = (id: number): PreparedRoundBody | { reason: string } => {
+    let entry = round.get(id);
+    if (!entry) {
+      try { entry = prepareRoundBody(roundInputFromBody(bodies.get(id)!), `body ${id}`); } catch (error) {
+        if (!(error instanceof UnsupportedClearanceBody)) throw error;
         entry = { reason: `${error.reason}: ${error.message}` };
       }
-      prepared.set(id, entry);
+      round.set(id, entry);
     }
     return entry;
   };
   return pairs.map((pair) => {
-    const first = prepare(pair.firstBodyId);
-    const second = prepare(pair.secondBodyId);
-    const unsupported = [first, second].flatMap((entry) => ("reason" in entry ? [entry.reason] : []));
-    if ("reason" in first || "reason" in second) return { ...pair, status: "unsupported" as const, reasons: unsupported };
-    let result: PolyhedronClearance;
-    try { result = measurePreparedClearance(first, second); } catch (error) {
+    const firstFlat = prepareFlat(pair.firstBodyId);
+    const secondFlat = prepareFlat(pair.secondBodyId);
+    const useRound = ("reason" in firstFlat && firstFlat.curved) || ("reason" in secondFlat && secondFlat.curved);
+    let result: Pick<PolyhedronClearance, "surfaceDistanceMm" | "closestPointsMm" | "closestFeatures" | "relation"> & { closestPairKind: string };
+    try {
+      if (useRound) {
+        const first = prepareRound(pair.firstBodyId);
+        const second = prepareRound(pair.secondBodyId);
+        const unsupported = [first, second].flatMap((entry) => ("reason" in entry ? [entry.reason] : []));
+        if ("reason" in first || "reason" in second) return { ...pair, status: "unsupported" as const, reasons: unsupported };
+        result = measurePreparedRoundClearance(first, second);
+      } else {
+        const unsupported = [firstFlat, secondFlat].flatMap((entry) => ("reason" in entry ? [entry.reason] : []));
+        if ("reason" in firstFlat || "reason" in secondFlat) return { ...pair, status: "unsupported" as const, reasons: unsupported };
+        result = measurePreparedClearance(firstFlat, secondFlat);
+      }
+    } catch (error) {
       if (!(error instanceof UnsupportedClearanceBody)) throw error;
       return { ...pair, status: "unsupported" as const, reasons: [`${error.reason}: ${error.message}`] };
     }
@@ -131,6 +159,7 @@ export function measureBodyClearancePairs(state: RuntimeState, pairs: BodyInterf
       closestPointsMm: result.closestPointsMm,
       closestFeatures: result.closestFeatures,
       closestPairKind: result.closestPairKind,
+      method: useRound ? "round" as const : "flat" as const,
     };
     if (result.relation === "apart") return { ...pair, status: "clear" as const, minimumDistanceMm: result.surfaceDistanceMm, ...geometry, reasons: [] };
     // Not yet settled: the status is replaced once the kernel has answered.
@@ -196,5 +225,46 @@ export function clearanceInputFromBody(body: RuntimeState["bodies"][number]): Cl
         return index!;
       }),
     })),
+  };
+}
+
+/** A Solid of the runtime state with plane and cylinder faces, straight and circular edges, as round clearance input. */
+export function roundInputFromBody(body: RuntimeState["bodies"][number]): RoundBodyInput {
+  const fail = (reason: string, detail: string): never => { throw new UnsupportedClearanceBody(reason, `body ${body.id}: ${detail}`); };
+  if (body.type !== "Solid") fail("not-a-solid", `it is a ${body.type}; whole-body clearance needs Solid bodies`);
+  const otherFaces = body.faces.filter((face) => !face.planar && !(face.surfaceType === "Cylinder" && face.radiusMm !== null && face.axisOriginMm && face.axisDirection));
+  if (otherFaces.length > 0) fail("curved-face", `${otherFaces.length} of its ${body.faces.length} faces are neither planes nor cylinders (${otherFaces.slice(0, 5).map((face) => `${face.id} ${face.surfaceType}`).join(", ")}${otherFaces.length > 5 ? ", ..." : ""})`);
+  const otherEdges = body.edges.filter((edge) => !edge.line && !(edge.circle && edge.circleGeometry));
+  if (otherEdges.length > 0) fail("curved-edge", `${otherEdges.length} of its ${body.edges.length} edges are neither straight nor circular (${otherEdges.slice(0, 5).map((edge) => `${edge.id} ${edge.curveType}`).join(", ")}${otherEdges.length > 5 ? ", ..." : ""})`);
+  if (body.faceIds.length !== body.faces.length || body.edgeIds.length !== body.edges.length) fail("incomplete-topology", "its face or edge list is shorter than its topology");
+  const vertices = body.vertices ?? [];
+  const vertexIndex = new Map(vertices.map((vertex, index) => [vertex.id, index]));
+  const edgeIndex = new Map(body.edges.map((edge, index) => [edge.id, index]));
+  const ends = (edge: RuntimeState["bodies"][number]["edges"][number]): number[] => edge.vertexIds.map((id) => {
+    const index = vertexIndex.get(id);
+    if (index === undefined) fail("incomplete-topology", `edge ${edge.id} refers to an unknown vertex`);
+    return index!;
+  });
+  return {
+    vertices: vertices.map((vertex) => ({ id: vertex.id, positionMm: vertex.positionMm })),
+    edges: body.edges.map((edge) => {
+      const indices = ends(edge);
+      if (edge.line) {
+        if (indices.length !== 2) fail("incomplete-topology", `edge ${edge.id} does not have two known vertices`);
+        return { id: edge.id, kind: "line" as const, start: indices[0]!, end: indices[1]! };
+      }
+      const circle = edge.circleGeometry!;
+      return { id: edge.id, kind: "arc" as const, centerMm: circle.centerMm, radiusMm: circle.radiusMm, normal: circle.normal, startMm: circle.startMm, midpointMm: circle.midpointMm, endMm: circle.endMm, vertices: indices };
+    }),
+    faces: body.faces.map((face) => {
+      const edges = face.edgeIds.map((id) => {
+        const index = edgeIndex.get(id);
+        if (index === undefined) fail("incomplete-topology", `face ${face.id} refers to unknown edge ${id}`);
+        return index!;
+      });
+      return face.planar
+        ? { id: face.id, kind: "plane" as const, normal: face.normal, edges }
+        : { id: face.id, kind: "cylinder" as const, axisOriginMm: face.axisOriginMm!, axisDirection: face.axisDirection!, radiusMm: face.radiusMm!, edges };
+    }),
   };
 }

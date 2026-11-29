@@ -8,6 +8,7 @@ import { pathToFileURL } from "node:url";
 
 import { checkCase, type CaseOutcome, type Measure } from "./check.ts";
 import { FAMILIES } from "./families.ts";
+import * as roundTool from "../../src/plasticity/body-clearance-round.ts";
 
 const args = new Map<string, string>();
 for (let index = 2; index < process.argv.length; index += 2) args.set(process.argv[index]!.replace(/^--/, ""), process.argv[index + 1] ?? "");
@@ -16,7 +17,14 @@ const count = Number(args.get("count") ?? 1000);
 const start = Number(args.get("start") ?? 1);
 const families = (args.get("families") ?? Object.keys(FAMILIES).join(",")).split(",").filter(Boolean);
 const toolPath = resolve(args.get("tool") ?? new URL("../../src/plasticity/body-clearance.ts", import.meta.url).pathname);
-const tool = await import(pathToFileURL(toolPath).href) as { measurePolyhedronClearance: Measure };
+// --round true: the same flat-faced pairs through the round path (lines and planes only), against the same reference.
+const round = args.get("round") === "true";
+const tool = round
+  ? { measurePolyhedronClearance: ((first, second) => {
+      const convert = (body: Parameters<Measure>[0]) => ({ vertices: body.vertices, edges: body.edges.map((edge) => ({ ...edge, kind: "line" as const })), faces: body.faces.map((face) => ({ ...face, kind: "plane" as const })) });
+      return roundTool.measureRoundClearance(convert(first), convert(second)) as unknown as ReturnType<Measure>;
+    }) as Measure }
+  : await import(pathToFileURL(toolPath).href) as { measurePolyhedronClearance: Measure };
 mkdirSync(out, { recursive: true });
 
 for (const family of families) {
