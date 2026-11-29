@@ -7,12 +7,13 @@ from core import *
 import gate
 RUNS=os.path.join(HERE,'runs')
 SHAPES=['s0_controls','s0b_crease','s0c_oldspeaker','s1_softbox','s2_blend','s3_bottle','s5_dome','s4_speaker_bench']
+FACTORS=(0.95,1.05)
 def variants(mod, sweep):
     base=dict(mod.DEFAULT); out=[('base',base)]
     if sweep:
         for k,v in base.items():
             if k in getattr(mod,'NO_SWEEP',()) or not isinstance(v,(int,float)): continue
-            for f in getattr(mod,'SWEEP',{}).get(k,(0.95,1.05)):
+            for f in getattr(mod,'SWEEP',{}).get(k,FACTORS):
                 q=dict(base); q[k]=v*f if not k.endswith('Deg') else v+(f if abs(f)>1.5 else 0)
                 out.append(('%s*%.2f'%(k,f),q))
     return out
@@ -55,7 +56,9 @@ def run_one(mod, vname, p, outdir):
     rec['sec']=round(time.time()-t0,1)
     return rec
 def main():
+    global FACTORS
     label=sys.argv[1]; sweep='--sweep' in sys.argv
+    if '--wide' in sys.argv: FACTORS=(0.90,0.95,1.05,1.10)
     sh=[a for a in sys.argv if a.startswith('--shapes=')]
     names=sh[0].split('=',1)[1].split(',') if sh else SHAPES
     rid=time.strftime('%Y%m%d-%H%M%S')+'-'+label; outdir=os.path.join(RUNS,rid); os.makedirs(outdir,exist_ok=True)

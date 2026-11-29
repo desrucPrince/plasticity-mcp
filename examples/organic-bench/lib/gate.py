@@ -84,7 +84,7 @@ def evaluate_tool(body, plan, defaults=None):
     items=[i for i in items if i['select'].get('edgeIds')!=['__none__']] if False else items
     r=C('plasticity_check_continuity_plan',{'bodyId':body,'plan':items,'defaults':{k:d[k] for k in DEF}})
     if missing: r['pass']=False; r['firstFailure']=r.get('firstFailure') or dict(item=missing[0],achieved='matched 0 edges')
-    return dict(pass_=r['pass'],firstFailure=r.get('firstFailure'),missingItems=missing,items=[dict(name=i.get('name'),target=i.get('target'),matched=i.get('matched'),pass_=i.get('pass'),edges=[dict(edgeId=e['edgeId'],achieved=e.get('achieved'),pass_=e.get('pass'),normalDegInteriorMax=e.get('normalAngleDegInteriorMax'),relG2InteriorMax=e.get('relCurvatureInteriorMax'),g2Status=e.get('g2Status')) for e in i.get('edges',[])]) for i in r['items']],unmatched=r.get('unmatchedTwoFaceEdges'),seams=r.get('seamEdgesNotChecked'),source='plasticity_check_continuity_plan')
+    return dict(pass_=r['pass'],firstFailure=r.get('firstFailure'),missingItems=missing,items=[dict(name=i.get('name'),target=i.get('target'),matched=i.get('matched'),pass_=i.get('pass'),edges=[dict(edgeId=e['edgeId'],achieved=e.get('achieved'),pass_=e.get('pass'),normalDegInteriorMax=e.get('normalAngleDegInteriorMax'),relG2InteriorMax=e.get('relCurvatureInteriorMax'),absDk=e.get('absCurvatureDifferenceInteriorMaxPerMm'),g2Util=e.get('g2Utilization'),g2Status=e.get('g2Status')) for e in i.get('edges',[])]) for i in r['items']],unmatched=r.get('unmatchedTwoFaceEdges'),seams=r.get('seamEdgesNotChecked'),source='plasticity_check_continuity_plan')
 _evaluate_local=evaluate
 def evaluate(body, plan, defaults=None, report=None):
     if has_tool(): return evaluate_tool(body, plan, defaults)

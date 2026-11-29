@@ -4,7 +4,7 @@
 LABEL=$1; PORT=$2; ROOT=${3:-$HOME/Projects/plasticity-mcp}; shift 3 2>/dev/null
 HERE=$(cd $(dirname $0) && pwd); W=$HERE/runs/_w-$LABEL; mkdir -p $W/scratch
 NODE=$HOME/.nvm/versions/node/v24.21.0/bin/node
-(cd $ROOT && $NODE scripts/start-plasticity-isolated.ts > $W/isolated.json 2> $W/isolated.err)
+(cd $ROOT && PLASTICITY_ISOLATED_BACKUP_DIR=$HERE/backups/$LABEL $NODE scripts/start-plasticity-isolated.ts > $W/isolated.json 2> $W/isolated.err)
 CDP=$(python3.11 -c "import json;print(json.load(open('$W/isolated.json'))['rendererEndpoint'])")
 PROF=$(python3.11 -c "import json,os;print(os.path.basename(json.load(open('$W/isolated.json'))['userDataDirectory']))")
 echo "window $CDP $PROF"

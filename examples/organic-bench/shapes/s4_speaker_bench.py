@@ -6,6 +6,7 @@ NAME='s4_speaker'
 DEFAULT=dict(S.DEFAULT); DEFAULT['band']=0.0
 NO_SWEEP=('zb','capT','details','band'); SWEEP={'tiltDeg':(-3,3)}
 import os
+S.LOFTKW={'simplify':False} if os.environ.get('SPK_SIMPLIFY')=='0' else {}
 S.WRAP_SECTIONS=os.environ.get('WRAPSEC','0')!='0'   # the probed wrap section was fragile (faceLen +5 %)
 S.SHELL_S=(0.33,0.67); S.NCTRL=9; S.DESIGN.update(on=True,gamma=0.7,pinch=4.0,arc=True,pw=0.15)
 KEY=json.load(open(S.REF))['sil'] if os.path.exists(S.REF) else None

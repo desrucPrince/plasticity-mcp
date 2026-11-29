@@ -366,7 +366,7 @@ def build_v2(p):
     wR,wL=half_sections(wtopw,wbotw,F['c1'],[hw,-sy,ZB],TPL['wrap'],INSIDE_WRAP) if WRAP_SECTIONS else ([],[])
     wcen=plane_curve('yz',front_profile(p,F))
     fe=edge_by_ends(flR,F['c1'],[hw,-sy,ZB],True,tol=0.05); fl_e=edge_by_ends(flL,mx(F['c1']),[-hw,-sy,ZB],True,tol=0.05)
-    wrap=g2_loft([(flR,fe['id'])]+wR+[wcen]+wL[::-1]+[(flL,fl_e['id'])],guides=[wtopw,wbotw])
+    wrap=g2_loft([(flR,fe['id'])]+wR+[wcen]+wL[::-1]+[(flL,fl_e['id'])],guides=[wtopw,wbotw],**LOFTKW)
     delete(wires())
     S=join([face,flR,flL,shell,wrap])
     bot=[e['id'] for e in edges(S,True) if abs(e['boundsMm']['min'][2]-ZB)<1e-3 and abs(e['boundsMm']['max'][2]-ZB)<1e-3]
