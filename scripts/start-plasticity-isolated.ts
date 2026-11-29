@@ -1,5 +1,5 @@
 import { execFile } from "node:child_process";
-import { mkdtemp } from "node:fs/promises";
+import { mkdir, mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { isAbsolute, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -7,6 +7,8 @@ import { createServer } from "node:net";
 import { promisify } from "node:util";
 
 import { ensurePlasticityCdp } from "../src/plasticity/launcher.ts";
+import { isolatedBackupRedirectFunction } from "../src/plasticity/isolated-backups.ts";
+import { PlasticityRuntime } from "../src/plasticity/runtime.ts";
 
 const execFileAsync = promisify(execFile);
 const DEFAULT_APPLICATION_PATH = "/Applications/Plasticity.app";
@@ -75,13 +77,22 @@ async function main(): Promise<void> {
   const userDataDirectory = await mkdtemp(join(tmpdir(), "plasticity-mcp-isolated-profile-"));
   const rendererPort = await freeLoopbackPort(new Set());
   const inspectorPort = await freeLoopbackPort(new Set([rendererPort]));
+  const backupDirectory = process.env.PLASTICITY_ISOLATED_BACKUP_DIR ? resolve(process.env.PLASTICITY_ISOLATED_BACKUP_DIR) : join(userDataDirectory, "backups");
   const targets = await ensurePlasticityCdp({ rendererPort, inspectorPort, userDataDirectory, ...(selectedApplicationPath ? { applicationPath: selectedApplicationPath } : {}) });
+  // Keep this instance's rotating document backups out of the user's Backup.path (see isolated-backups.ts).
+  await mkdir(backupDirectory, { recursive: true });
+  const runtime = await PlasticityRuntime.connect(targets[0]!);
+  let backups: { saverBackupPath: string; userBackupPath: string };
+  try { backups = await runtime.read(isolatedBackupRedirectFunction(backupDirectory)); } finally { runtime.close(); }
+  if (resolve(backups.saverBackupPath) !== resolve(backupDirectory)) throw new Error(`Backup redirect did not take: ${backups.saverBackupPath}`);
   console.log(JSON.stringify({
     status: "available",
     isolated: true,
     applicationPath,
     applicationVersion: await readApplicationVersion(applicationPath),
     userDataDirectory,
+    backupDirectory,
+    userBackupPathNotUsed: backups.userBackupPath,
     rendererEndpoint: `http://127.0.0.1:${rendererPort}`,
     inspectorEndpoint: `http://127.0.0.1:${inspectorPort}`,
     targets,
