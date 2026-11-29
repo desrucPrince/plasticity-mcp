@@ -17,15 +17,15 @@ const sourceDirectory = new URL("../../src/plasticity/", import.meta.url).pathna
 const source = readFileSync(join(sourceDirectory, "body-clearance-round.ts"), "utf8").replace('from "./body-clearance.ts"', `from ${JSON.stringify(join(sourceDirectory, "body-clearance.ts"))}`);
 mkdirSync(out, { recursive: true });
 
-const MUTANTS: Array<{ name: string; defect: string; find: string; replace: string }> = [
+const MUTANTS: Array<{ name: string; defect: string; find: string; replace: string; also?: Array<{ find: string; replace: string }> }> = [
   { name: "no-vertex-face", defect: "vertices are not tested against faces", find: "    body.points.forEach((point, index) => pointAgainstFaces(point, { type: \"vertex\", id: body.vertexIds[index]! }, \"vertex\", other, swapped));\n", replace: "" },
   { name: "no-arc-samples-on-faces", defect: "sample points of arcs are not tested against faces (families of equally near pairs)", find: "    for (const edge of body.edges) if (edge.kind === \"arc\") for (const sample of edge.samples) pointAgainstFaces(sample, { type: \"edge\", id: edge.id }, \"edge\", other, swapped);\n", replace: "" },
   { name: "no-edge-ends", defect: "the ends of an edge are not tested against the other edge", find: "      for (const [point, end] of ends(e1)) {", replace: "      for (const [point, end] of [] as Array<[Vector3, 0 | 1]>) {" },
-  { name: "no-arc-critical-points", defect: "points inside an arc are not tested against the other edge", find: "      const angles = other.kind === \"line\" ? arcLineCriticalAngles(arc, other.p, unit(subtract(other.q, other.p)), counts) : arcCircleCriticalAngles(arc, other, counts);", replace: "      const angles: number[] = [];" },
+  { name: "no-arc-critical-points", defect: "points inside an arc are not tested against the other edge", find: "        const angles = other.kind === \"line\" ? arcLineCriticalAngles(arc, other.p, unit(subtract(other.q, other.p)), counts) : arcCircleCriticalAngles(arc, other, counts);", replace: "        const angles: number[] = [];" },
   { name: "no-line-line", defect: "two straight edges are not compared", find: "        const closest = closestSegmentPoints(e1.p, e1.q, e2.p, e2.q, best * best, counts);", replace: "        continue; const closest = closestSegmentPoints(e1.p, e1.q, e2.p, e2.q, best * best, counts);" },
   { name: "no-edge-face", defect: "points inside an edge are not tested against the inside of a face", find: "        for (const point of edgeFaceCriticalPoints(edge, face, counts)) {", replace: "        for (const point of [] as Vector3[]) {" },
-  { name: "no-face-face", defect: "points inside two faces are not tested", find: "      for (const [p, q] of faceFacePairs(f1, f2)) {", replace: "      for (const [p, q] of [] as Array<[Vector3, Vector3]>) {" },
-  { name: "no-skew-perpendicular", defect: "the common perpendicular of two skew cylinders is not tested", find: "    for (const s1 of [1, -1]) for (const s2 of [1, -1]) out.push([add(p1, scale(across, s1 * f1.radius)), add(p2, scale(across, s2 * f2.radius))]);\n", replace: "" },
+  { name: "no-face-face", defect: "points inside two faces are not tested", find: "      for (const candidate of faceFacePairs(f1, f2)) {", replace: "      for (const candidate of [] as Vector3[]) {" },
+  { name: "no-skew-perpendicular", defect: "the common perpendicular of two skew cylinders is not tested", find: "    for (const side of [1, -1]) out.push(add(p1, scale(across, side * f1.radius)));\n", replace: "" },
   { name: "no-plane-cylinder-crossing", defect: "a cylinder that crosses a plane face away from every edge is not found", find: "  for (let index = 0; index < 8; index += 1) {\n    const base = cylinderPoint(cylinder,", replace: "  for (let index = 0; index < 0; index += 1) {\n    const base = cylinderPoint(cylinder," },
   { name: "no-cylinder-cylinder-crossing", defect: "two cylinders that cross away from every edge are not found", find: "    for (const angle of angles) {\n      const base = cylinderPoint(f1, angle, 0);", replace: "    for (const angle of [] as number[]) {\n      const base = cylinderPoint(f1, angle, 0);" },
   { name: "no-containment", defect: "a body inside the other is reported as apart", find: "    if (a.componentPoints.some((point) => insideRoundSolid(b, point, counts))) relation = \"first-inside-second\";\n    else if (b.componentPoints.some((point) => insideRoundSolid(a, point, counts))) relation = \"second-inside-first\";\n", replace: "" },
@@ -42,16 +42,26 @@ const MUTANTS: Array<{ name: string; defect: string; find: string; replace: stri
   { name: "root-bound-too-small-line", defect: "the root search discards intervals with a bound that is too small (arc against line)", find: "  return roots(g, () => slope, 1e-13 * (slope + r * r), 0, arc.sweep, counts);", replace: "  return roots(g, () => slope * 0.002, 1e-13 * (slope + r * r), 0, arc.sweep, counts);" },
   { name: "root-bound-too-small-circle", defect: "the root search discards intervals with a bound that is too small (arc against arc)", find: "    return k1 + R * (q2max / Math.sqrt(low) + q1max * q1max / (2 * low * Math.sqrt(low)));", replace: "    return 0.002 * (k1 + R * (q2max / Math.sqrt(low) + q1max * q1max / (2 * low * Math.sqrt(low))));" },
   { name: "coarse-roots", defect: "a root is located to 1e-4 rad only", find: "const ROOT_WIDTH = 1e-13;", replace: "const ROOT_WIDTH = 1e-4;" },
+  { name: "face-face-unprojected", defect: "a point inside two faces is measured where the formula put it, not on the faces", find: "        const p = footOnFace(f1, candidate);\n        const q = p && footOnFace(f2, p);", replace: "        const p = onFace(f1, candidate);\n        const q = p && footOnFace(f2, p) && onFace(f2, candidate);" },
+  // The two halves of one safeguard: each alone is covered by the other, so they are removed together.
+  { name: "arc-arc-weak-search", defect: "two arcs are searched along the first arc only, and a run of surviving intervals gives one root only", find: "      for (const arcIsFirst of e1.kind === \"arc\" && e2.kind === \"arc\" ? [true, false] : [e1.kind === \"arc\"]) {", replace: "      for (const arcIsFirst of [e1.kind === \"arc\"]) {", also: [{ find: "      if (values[step]! * values[step + 1]! < 0) { found.push(bisect(at(step), at(step + 1), values[step]!)); signChanges += 1; }", replace: "      if (signChanges === 0 && values[step]! * values[step + 1]! < 0) { found.push(bisect(at(step), at(step + 1), values[step]!)); signChanges += 1; }" }] },
   { name: "contact-tolerance-wide", defect: "gaps below 0.01 mm count as contact", find: "  if (best > CONTACT_TOLERANCE_MM) {", replace: "  if (best > 1e-2) {" },
 ];
 
 const families = Object.keys(ROUND_FAMILIES);
 const report: Array<{ name: string; defect: string; killed: boolean; by?: { family: string; seed: number; failure: string }; casesRun: number }> = [];
-for (const mutant of MUTANTS) {
+const only = args.get("only");
+for (const mutant of MUTANTS.filter((item) => !only || item.name === only)) {
   const parts = source.split(mutant.find);
   if (parts.length !== 2) throw new Error(`Mutant ${mutant.name}: its text occurs ${parts.length - 1} times in the tool, expected once`);
   const path = join(out, `body-clearance-round.${mutant.name}.ts`);
-  writeFileSync(path, parts.join(mutant.replace));
+  let mutated = parts.join(mutant.replace);
+  for (const extra of mutant.also ?? []) {
+    const pieces = mutated.split(extra.find);
+    if (pieces.length !== 2) throw new Error(`Mutant ${mutant.name}: a second text occurs ${pieces.length - 1} times, expected once`);
+    mutated = pieces.join(extra.replace);
+  }
+  writeFileSync(path, mutated);
   const tool = await import(pathToFileURL(path).href) as { measureRoundClearance: RoundMeasure };
   let by: { family: string; seed: number; failure: string } | undefined;
   let casesRun = 0;

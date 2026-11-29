@@ -54,13 +54,16 @@ type Step =
   | { op: "box"; originMm: number[]; sizeMm: number[] }
   | { op: "cylinder"; centerMm: number[]; radiusMm: number; heightMm: number }
   | { op: "union" | "difference"; tools: number }
-  | { op: "fillet-vertical"; radiusMm: number };
+  | { op: "fillet-vertical"; radiusMm: number }
+  /** hold: set the body built so far aside and start the next one. join: unite the held body with the one just built. */
+  | { op: "hold" } | { op: "join" };
 /** A body as a prism (the model) and as kernel steps that build the same solid in the prism's own frame. */
-interface Entity { name: string; prism: Prism; steps: Step[]; q: [number, number, number, number]; t: [number, number, number]; pose: Pose; bodyId?: number }
+/** prisms: the body is their union (one prism, or two that share a face: a boss on a plate, a blind hole, a stepped shaft). */
+interface Entity { name: string; prisms: Prism[]; steps: Step[]; q: [number, number, number, number]; t: [number, number, number]; pose: Pose; bodyId?: number }
 type Random = ReturnType<typeof randomSource>;
 const g = (random: Random, low: number, high: number): number => Math.round((low + (high - low) * random.next()) * 20) / 20;
 
-function make(name: string, prism: Prism, steps: Step[]): Entity { return { name, prism, steps, q: [1, 0, 0, 0], t: [0, 0, 0], pose: poseFromQuaternion([1, 0, 0, 0], [0, 0, 0]) }; }
+function make(name: string, prism: Prism, steps: Step[]): Entity { return { name, prisms: [prism], steps, q: [1, 0, 0, 0], t: [0, 0, 0], pose: poseFromQuaternion([1, 0, 0, 0], [0, 0, 0]) }; }
 const pinEntity = (name: string, r: number, z0: number, z1: number, x = 0, y = 0): Entity => make(name, { loops: [circleLoop([x, y], r, false)], z0, z1 }, [{ op: "cylinder", centerMm: [x, y, z0], radiusMm: r, heightMm: z1 - z0 }]);
 const blockEntity = (name: string, x0: number, y0: number, x1: number, y1: number, z0: number, z1: number): Entity => make(name, { loops: [rectangleLoop(x0, y0, x1, y1)], z0, z1 }, [{ op: "box", originMm: [x0, y0, z0], sizeMm: [x1 - x0, y1 - y0, z1 - z0] }]);
 function holedPlate(name: string, w: number, d: number, z0: number, z1: number, holes: Array<[number, number, number]>): Entity {
@@ -76,9 +79,22 @@ const slottedPlate = (name: string, w: number, d: number, half: number, r: numbe
 const filletedBlock = (name: string, w: number, d: number, r: number, z0: number, z1: number): Entity => make(name, { loops: [roundedRectangleLoop(-w, -d, w, d, r)], z0, z1 },
   [{ op: "box", originMm: [-w, -d, z0], sizeMm: [2 * w, 2 * d, z1 - z0] }, { op: "fillet-vertical", radiusMm: r }]);
 
+/** Two bodies built one after the other and joined: the model is the union of their prisms. */
+function joined(name: string, first: Entity, second: Entity): Entity {
+  return { ...first, name, prisms: [...first.prisms, ...second.prisms], steps: [...first.steps, { op: "hold" }, ...second.steps, { op: "join" }] };
+}
+const bossPlate = (name: string, w: number, d: number, thick: number, r: number, h: number): Entity => joined(name, blockEntity(name, -w, -d, w, d, -thick, 0), pinEntity(name, r, 0, h));
+const blindHolePlate = (name: string, w: number, d: number, floor: number, depth: number, r: number): Entity => joined(name, blockEntity(name, -w, -d, w, d, -floor, 0), holedPlate(name, w, d, 0, depth, [[0, 0, r]]));
+const steppedShaft = (name: string, r1: number, l1: number, r2: number, l2: number, lift = 0): Entity => joined(name, pinEntity(name, r1, lift - l1, lift), pinEntity(name, r2, lift, lift + l2));
+const counterboredPlate = (name: string, w: number, d: number, r1: number, t1: number, r2: number, t2: number): Entity => joined(name, holedPlate(name, w, d, -t1, 0, [[0, 0, r1]]), holedPlate(name, w, d, 0, t2, [[0, 0, r2]]));
+
 function randomEntity(name: string, random: Random): Entity {
-  const kind = random.pick(["pin", "pin", "tube", "holed", "holed", "key", "slotted", "filleted", "block"] as const);
+  const kind = random.pick(["pin", "pin", "tube", "holed", "holed", "key", "slotted", "filleted", "block", "boss", "blind", "stepped", "counterbore"] as const);
   const z0 = -g(random, 1, 8); const z1 = g(random, 1, 8);
+  if (kind === "boss") return bossPlate(`${name} boss plate`, g(random, 6, 12), g(random, 6, 12), g(random, 1, 5), g(random, 1, 4), g(random, 1, 8));
+  if (kind === "blind") return blindHolePlate(`${name} blind-hole plate`, g(random, 6, 12), g(random, 6, 12), g(random, 1, 4), g(random, 1, 6), g(random, 1, 4));
+  if (kind === "stepped") { const r1 = g(random, 1, 5); return steppedShaft(`${name} stepped shaft`, r1, g(random, 1, 8), r1 + g(random, 0.5, 3), g(random, 1, 8)); }
+  if (kind === "counterbore") { const r1 = g(random, 1, 3); return counterboredPlate(`${name} counterbored plate`, g(random, 7, 12), g(random, 7, 12), r1, g(random, 1, 4), r1 + g(random, 0.5, 2), g(random, 1, 4)); }
   if (kind === "pin") return pinEntity(`${name} pin`, g(random, 1, 7), z0, z1);
   if (kind === "tube") { const bore = g(random, 1.5, 6); return tubeEntity(`${name} tube`, bore + g(random, 1, 4), bore, z0, z1); }
   if (kind === "key") { const half = g(random, 2, 10); return keyEntity(`${name} key`, -half, half, g(random, 1, 5), z0, z1); }
@@ -104,6 +120,12 @@ function designed(): Array<{ entities: Entity[]; pairs: Designed[] }> {
     // A pin standing 0.35 mm over a block; a pin resting on it; a pin lying beside a filleted block, 0.4 mm from the fillet.
     { entities: [blockEntity("table", -15, -15, 15, 15, -4, 0), pinEntity("hovering pin", 3, 0.35, 9, -6, -6), pinEntity("resting pin", 3, 0, 9, 6, 6)], pairs: [{ first: "table", second: "hovering pin", expected: "clear", distanceMm: 0.35 }, { first: "table", second: "resting pin", expected: "touching" }] },
     { entities: [filletedBlock("filleted block", 8, 6, 2, 0, 10), pinEntity("corner pin", 1.5, 2, 8, 6 + (2 + 1.5 + 0.4) * Math.SQRT1_2, 4 + (2 + 1.5 + 0.4) * Math.SQRT1_2)], pairs: [{ first: "filleted block", second: "corner pin", expected: "clear", distanceMm: 0.4 }] },
+    // A pin in a blind hole: 0.2 mm at the side, 0.3 mm above the floor.
+    { entities: [blindHolePlate("blind plate", 10, 10, 3, 6, 4), pinEntity("blind pin", 3.8, 0.3, 9)], pairs: [{ first: "blind plate", second: "blind pin", expected: "clear", distanceMm: 0.2 }] },
+    // A boss in the hole of a second plate: 0.25 mm round the boss, the plates 0.5 mm apart.
+    { entities: [bossPlate("boss plate", 10, 10, 3, 3, 6), holedPlate("cover", 9, 9, 0.5, 4, [[0, 0, 3.25]])], pairs: [{ first: "boss plate", second: "cover", expected: "clear", distanceMm: 0.25 }] },
+    // A stepped shaft in a counterbored plate: 0.1 and 0.15 mm radial, 0.05 mm at the shoulder.
+    { entities: [counterboredPlate("counterbored plate", 10, 10, 2, 4, 4, 3), steppedShaft("stepped shaft", 1.9, 6, 3.85, 5, 0.05)], pairs: [{ first: "counterbored plate", second: "stepped shaft", expected: "clear", distanceMm: 0.05 }] },
     // A pin that passes through the middle of a plate: shared volume, no edge of either touches the other.
     { entities: [blockEntity("solid plate", -15, -15, 15, 15, 0, 4), pinEntity("through pin", 3, -5, 9)], pairs: [{ first: "solid plate", second: "through pin", expected: "interfering" }] },
   ];
@@ -177,7 +199,10 @@ async function runScene(live: Live, name: string, groups: Entity[][], designedPa
   for (const group of groups) {
     for (const item of group) {
       const made: number[] = [];
+      const held: number[] = [];
       for (const step of item.steps) {
+        if (step.op === "hold") { held.push(...made.splice(0)); continue; }
+        if (step.op === "join") { await edit("plasticity_boolean", { targetIds: [held[0]], toolIds: [made[0]], operation: "union" }); made.splice(0, made.length, held.pop()!); continue; }
         if (step.op === "box") made.push((await edit("plasticity_create_box", { originMm: step.originMm, sizeMm: step.sizeMm }))[0]!);
         else if (step.op === "cylinder") made.push((await edit("plasticity_create_cylinder", { centerMm: step.centerMm, axis: [0, 0, 1], radiusMm: step.radiusMm, heightMm: step.heightMm }))[0]!);
         else if (step.op === "fillet-vertical") {
@@ -206,8 +231,8 @@ async function runScene(live: Live, name: string, groups: Entity[][], designedPa
   for (const item of entities) {
     const detail = (await call(live.client, "plasticity_body_info", { id: item.bodyId })).body;
     info.set(item.bodyId!, detail);
-    const corners = prismToFlatInput(item.prism, item.pose, "inner", 8).vertices.map((vertex) => vertex.positionMm);
-    const model = item.prism.loops.flatMap((loop) => ("corners" in loop ? loop.corners.map((corner) => corner.at) : []));
+    const corners = item.prisms.flatMap((prism) => prismToFlatInput(prism, item.pose, "inner", 8).vertices.map((vertex) => vertex.positionMm));
+    const model = item.prisms.flatMap((prism) => prism.loops.flatMap((loop) => ("corners" in loop ? loop.corners.map((corner) => corner.at) : [])));
     for (const vertex of detail.vertices) {
       if (model.length === 0) { fail(`${item.name}: the kernel body has vertices, the model none`); break; }
       placementErrorMm = Math.max(placementErrorMm, Math.min(...corners.map((point) => Math.hypot(point[0] - vertex.positionMm[0], point[1] - vertex.positionMm[1], point[2] - vertex.positionMm[2]))));
@@ -237,7 +262,7 @@ async function runScene(live: Live, name: string, groups: Entity[][], designedPa
   }
 
   // Kernel point-to-body distances: both closest points of each clear pair, and samples of each body's whole boundary.
-  const samples = new Map<number, number[][]>(entities.map((item) => [item.bodyId!, prismSamples(item.prism, item.pose, 96, 4)]));
+  const samples = new Map<number, number[][]>(entities.map((item) => [item.bodyId!, item.prisms.flatMap((prism) => prismSamples(prism, item.pose, 96, 4))]));
   const queries = new Map<number, number[]>(); const slots = new Map<string, number>();
   const ask = (bodyId: number, key: string, point: number[]): void => { const list = queries.get(bodyId) ?? []; queries.set(bodyId, list); slots.set(`${bodyId}|${key}`, list.length / 3); list.push(...point); };
   pairs.forEach((pair, index) => {
@@ -251,7 +276,8 @@ async function runScene(live: Live, name: string, groups: Entity[][], designedPa
   const kernelAt = (bodyId: number, key: string): number => kernelDistances.get(bodyId)![slots.get(`${bodyId}|${key}`)!]!;
   // The samples themselves must lie on their own body (this checks the model against the kernel's surfaces).
   let modelErrorMm = 0;
-  for (const item of entities) { const own = await pointDistances(live.runtime, item.bodyId!, samples.get(item.bodyId!)!.flat()); modelErrorMm = Math.max(modelErrorMm, ...own); }
+  // (A joined body is skipped: sample points on the face its two prisms share are inside it, not on its boundary.)
+  for (const item of entities) { if (item.prisms.length > 1) continue; const own = await pointDistances(live.runtime, item.bodyId!, samples.get(item.bodyId!)!.flat()); modelErrorMm = Math.max(modelErrorMm, ...own); }
   if (modelErrorMm > KERNEL_TOLERANCE_MM) fail(`${name}: model boundary points are up to ${modelErrorMm} mm off the kernel bodies`);
 
   const summary = { name, bodies: entities.length, pairs: pairs.length, clear: 0, touching: 0, interfering: 0, unresolved: 0, unsupported: 0, method: {} as Record<string, number>, closestPairKinds: {} as Record<string, number>, maxWitnessErrorMm: 0, maxDesignErrorMm: 0, widestBracketMm: 0, sampleChecks: 0, minSampleSlackMm: Infinity, nearestSampleExcessMm: 0, smallestGapMm: Infinity, placementErrorMm, modelErrorMm, seconds: 0 };
@@ -265,10 +291,17 @@ async function runScene(live: Live, name: string, groups: Entity[][], designedPa
     const kind = String(result.closestPairKind).replace(" (second on first)", "");
     summary.closestPairKinds[kind] = (summary.closestPairKinds[kind] ?? 0) + 1;
     // Bracket from the flat path on polygon prisms.
-    const inner = measurePolyhedronClearance(prismToFlatInput(pair.a.prism, pair.a.pose, "inner", BRACKET_SEGMENTS, "a"), prismToFlatInput(pair.b.prism, pair.b.pose, "inner", BRACKET_SEGMENTS, "b"));
-    const outer = measurePolyhedronClearance(prismToFlatInput(pair.a.prism, pair.a.pose, "outer", BRACKET_SEGMENTS, "a"), prismToFlatInput(pair.b.prism, pair.b.pose, "outer", BRACKET_SEGMENTS, "b"));
+    // The distance of two unions is the least distance of their parts, so the bracket is taken part by part.
     const contained = (relation: string): boolean => relation.includes("inside");
-    const high = contained(inner.relation) ? 0 : inner.surfaceDistanceMm; const low = contained(outer.relation) ? 0 : outer.surfaceDistanceMm;
+    let high = Infinity; let low = Infinity;
+    const inner = { relation: "apart" }; const outer = { relation: "apart" };
+    for (const partA of pair.a.prisms) for (const partB of pair.b.prisms) {
+      const inside = measurePolyhedronClearance(prismToFlatInput(partA, pair.a.pose, "inner", BRACKET_SEGMENTS, "a"), prismToFlatInput(partB, pair.b.pose, "inner", BRACKET_SEGMENTS, "b"));
+      const around = measurePolyhedronClearance(prismToFlatInput(partA, pair.a.pose, "outer", BRACKET_SEGMENTS, "a"), prismToFlatInput(partB, pair.b.pose, "outer", BRACKET_SEGMENTS, "b"));
+      high = Math.min(high, contained(inside.relation) ? 0 : inside.surfaceDistanceMm); low = Math.min(low, contained(around.relation) ? 0 : around.surfaceDistanceMm);
+      if (contained(inside.relation)) inner.relation = inside.relation;
+      if (around.relation !== "apart") outer.relation = around.relation;
+    }
     summary.widestBracketMm = Math.max(summary.widestBracketMm, high - low);
     const d = result.status === "clear" ? result.minimumDistanceMm : 0;
     if (d > high + 1e-7) fail(`${label}: distance ${d} is above the inner-polygon bound ${high}`);

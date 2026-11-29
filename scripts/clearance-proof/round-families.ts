@@ -246,6 +246,43 @@ function alignedRound(seed: number, random: Random): RoundCase {
   return { family: "aligned-round", seed, first, firstPose: common, second, secondPose: compose(common, shift) };
 }
 
+/** A shaft in the bore of a tube, tilted by an angle from 1e-9 rad to 0.01 rad: axes that are almost, but not, parallel. */
+function tiltedShaft(seed: number, random: Random): RoundCase {
+  const bore = grid(random, 3, 10); const length = grid(random, 5, 30);
+  const tube: Prism = { loops: [circleLoop([0, 0], bore + grid(random, 1, 6), false), circleLoop([0, 0], bore, true)], z0: 0, z1: length };
+  const clearance = grid(random, 1 / 16, Math.min(1, bore - 1));
+  const offset = grid(random, 0, clearance * 0.7);
+  const tilt = 10 ** pick(random, -9, -2);
+  const direction = pick(random, 0, 2 * Math.PI);
+  const shaft = pin(bore - clearance, -grid(random, 0, 4), length + grid(random, 0, 4));
+  const tiltAxis = pick(random, 0, 2 * Math.PI);
+  const pose = poseFromQuaternion([Math.cos(tilt / 2), Math.sin(tilt / 2) * Math.cos(tiltAxis), Math.sin(tilt / 2) * Math.sin(tiltAxis), 0], [offset * Math.cos(direction), offset * Math.sin(direction), 0]);
+  const common = randomPose(random, 300);
+  const shaftFirst = random.chance(0.5);
+  // The clearance at the middle of the tube bounds the truth from above; the bracket gives both sides.
+  return { family: "tilted-shaft", seed, first: shaftFirst ? shaft : tube, firstPose: compose(common, shaftFirst ? pose : IDENTITY_POSE), second: shaftFirst ? tube : shaft, secondPose: compose(common, shaftFirst ? IDENTITY_POSE : pose), note: `tilt ${tilt.toExponential(1)}` };
+}
+
+/** A pin or a thin ring whose rim passes within a hair of the axis of a ring: the search along that rim is badly conditioned. */
+function rimNearAxis(seed: number, random: Random): RoundCase {
+  const bore = grid(random, 2, 10);
+  const ring: Prism = { loops: [circleLoop([0, 0], bore + grid(random, 0.25, 3), false), circleLoop([0, 0], bore, true)], z0: 0, z1: grid(random, 0.25, 3) };
+  const r = grid(random, 1, 12);
+  const other: Prism = random.chance(0.5) ? pin(r, 0, grid(random, 0.25, 6)) : { loops: [circleLoop([0, 0], r + grid(random, 0.25, 2), false), circleLoop([0, 0], r, true)], z0: 0, z1: grid(random, 0.25, 3) };
+  const miss = random.pick([0, 1e-9, 1e-6, 1e-4, 0.02, 0.3]);
+  // Turn the second body, then move it so that a point of its lower rim sits at distance miss from the ring's axis, at a random height.
+  const turned = poseFromQuaternion([pick(random, -1, 1), pick(random, -1, 1), pick(random, -1, 1), pick(random, -1, 1)], [0, 0, 0]);
+  const rimAngle = pick(random, 0, 2 * Math.PI);
+  const rimRadius = "circle" in other.loops[0]! ? other.loops[0]!.circle.radius : r;
+  const rimPoint = turned.rotation.map((row) => row[0] * rimRadius * Math.cos(rimAngle) + row[1] * rimRadius * Math.sin(rimAngle)) as Vector3;
+  const side = pick(random, 0, 2 * Math.PI);
+  const target: Vector3 = [miss * Math.cos(side), miss * Math.sin(side), pick(random, -6, 9)];
+  const pose: Pose = { rotation: turned.rotation, translation: [target[0] - rimPoint[0], target[1] - rimPoint[1], target[2] - rimPoint[2]] };
+  const common = randomPose(random, 300);
+  const ringFirst = random.chance(0.5);
+  return { family: "rim-near-axis", seed, first: ringFirst ? ring : other, firstPose: compose(common, ringFirst ? IDENTITY_POSE : pose), second: ringFirst ? other : ring, secondPose: compose(common, ringFirst ? pose : IDENTITY_POSE), note: `miss ${miss}` };
+}
+
 export const ROUND_FAMILIES: Record<string, (seed: number) => RoundCase> = {
   "pin-in-hole": (seed) => pinInHole(seed, randomSource(seed)),
   "pin-over-plate": (seed) => pinOverPlate(seed, randomSource(seed)),
@@ -255,6 +292,8 @@ export const ROUND_FAMILIES: Record<string, (seed: number) => RoundCase> = {
   "key-in-slot": (seed) => keyInSlot(seed, randomSource(seed)),
   "nested": (seed) => nested(seed, randomSource(seed)),
   "pin-through": (seed) => pinThroughPlate(seed, randomSource(seed)),
+  "tilted-shaft": (seed) => tiltedShaft(seed, randomSource(seed)),
+  "rim-near-axis": (seed) => rimNearAxis(seed, randomSource(seed)),
   "random-round": (seed) => randomRound(seed, randomSource(seed)),
   "aligned-round": (seed) => alignedRound(seed, randomSource(seed)),
 };

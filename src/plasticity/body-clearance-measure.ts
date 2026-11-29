@@ -238,6 +238,23 @@ export function roundInputFromBody(body: RuntimeState["bodies"][number]): RoundB
   if (otherEdges.length > 0) fail("curved-edge", `${otherEdges.length} of its ${body.edges.length} edges are neither straight nor circular (${otherEdges.slice(0, 5).map((edge) => `${edge.id} ${edge.curveType}`).join(", ")}${otherEdges.length > 5 ? ", ..." : ""})`);
   if (body.faceIds.length !== body.faces.length || body.edgeIds.length !== body.edges.length) fail("incomplete-topology", "its face or edge list is shorter than its topology");
   const vertices = body.vertices ?? [];
+  // The same guard as on the flat path: a body read short of its topology could still look closed. Here the extent of
+  // what was read is the box of its vertices and of the whole circles that carry its circular edges; the kernel's
+  // bounds of the body must not reach beyond it.
+  if (body.boundsMm) {
+    for (let axis = 0; axis < 3; axis += 1) {
+      let low = Infinity; let high = -Infinity;
+      for (const vertex of vertices) { low = Math.min(low, vertex.positionMm[axis]!); high = Math.max(high, vertex.positionMm[axis]!); }
+      for (const edge of body.edges) {
+        const circle = edge.circleGeometry;
+        if (!edge.circle || !circle) continue;
+        const length = Math.hypot(...circle.normal);
+        const reach = circle.radiusMm * Math.sqrt(Math.max(0, 1 - (circle.normal[axis]! / length) ** 2));
+        low = Math.min(low, circle.centerMm[axis]! - reach); high = Math.max(high, circle.centerMm[axis]! + reach);
+      }
+      if (body.boundsMm.min[axis]! < low - 1e-6 || body.boundsMm.max[axis]! > high + 1e-6) fail("incomplete-topology", "the kernel's bounds of the body reach beyond its vertices and circular edges");
+    }
+  }
   const vertexIndex = new Map(vertices.map((vertex, index) => [vertex.id, index]));
   const edgeIndex = new Map(body.edges.map((edge, index) => [edge.id, index]));
   const ends = (edge: RuntimeState["bodies"][number]["edges"][number]): number[] => edge.vertexIds.map((id) => {

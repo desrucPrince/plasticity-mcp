@@ -1543,8 +1543,8 @@ outlines, holes, and multiple nested or disjoint loops are supported. It
 limits each face to 512 boundary vertices and 4,096 exact decomposition
 triangles, and rejects parallel faces, arcs, and self-intersecting or touching
 contours.
-Neither face tool checks whole-body clearance or collision; for Solids with
-flat faces and straight edges `plasticity_measure_body_clearance` does.
+Neither face tool checks whole-body clearance or collision; for Solids made of
+planes and circular cylinders `plasticity_measure_body_clearance` does.
 `plasticity_measure_linear_edges` reports the angle
 and shortest distance between the infinite supporting lines; returned edge
 lengths still describe the bounded edges. Topology bounds remain viewport
@@ -4820,12 +4820,14 @@ Known limit: all pairs of one `plasticity_check_interference` call share one
 10 s request, and a pair that does not interfere costs two intersections and
 two clash tests. Split a long pair list of heavy bodies across calls.
 
-### `plasticity_measure_body_clearance`: whole bodies with flat faces
+### `plasticity_measure_body_clearance`: whole bodies of planes and cylinders
 
-`plasticity_measure_body_clearance` gives the exact minimum distance between
-two whole Solid bodies whose faces are all planar and whose edges are all
-straight: boxes, plates, brackets, pockets, slots, square holes, chamfered
-blocks, at any angle. It reads the native B-Rep and changes nothing.
+`plasticity_measure_body_clearance` gives the minimum distance between two
+whole Solid bodies whose faces are planes and circular cylinders and whose
+edges are straight lines and circular arcs: boxes, plates, brackets, pockets,
+slots, chamfered blocks, and also drilled holes, pins, bosses, tubes, slots
+with round ends and filleted straight edges, at any angle. It reads the native
+B-Rep and changes nothing.
 
 Input: `pairs` (1 to 64 pairs of body IDs), `revision`, optional
 `minimumClearanceMm`.
@@ -4835,8 +4837,8 @@ Per pair:
 - `clear`: the bodies share no point. `minimumDistanceMm` is the distance,
   `closestPointsMm` the two closest points, `closestFeatures` the vertex, edge
   or face each point lies on, `closestPairKind` how the minimum was found. A
-  body in a through-hole or in a closed cavity of the other is `clear`, with
-  the distance to the nearest wall.
+  body in a hole, in a closed cavity or in the bore of the other is `clear`,
+  with the distance to the nearest wall.
 - `touching`: the boundaries meet (closer than `contactToleranceMm`, 1e-5 mm,
   the kernel's resolution) and the kernel's interference check finds no
   shared volume. `minimumDistanceMm` is 0.
@@ -4850,51 +4852,73 @@ Per pair:
   no shared volume, the pair is `unsupported`.
 - `contact-unresolved`: the boundaries meet and the kernel could not tell
   touching from shared volume. No distance is given.
-- `unsupported`: a body has a curved face or a curved edge, is not a Solid,
-  has a face with a vertex more than 1e-7 mm off its plane
-  (`face-not-planar`), or its topology is incomplete. `reasons` says which.
-  Nothing is estimated.
+- `unsupported`: nothing is measured and nothing is estimated. `reasons` says
+  why: a face that is neither a plane nor a cylinder, or an edge that is
+  neither straight nor circular (`curved-face`, `curved-edge`: cones and
+  countersinks, spheres, tori, spline faces, cross-drilled holes and holes
+  through sloped faces, whose edges are ellipses); a cylinder face bounded by
+  anything but circles about its axis and lines parallel to it
+  (`unsupported-cylinder-boundary`); a vertex more than 1e-7 mm off its face
+  (`face-not-planar`); not a Solid; incomplete topology.
+
+`method` says how a pair was measured:
+
+- `flat`: both bodies have planar faces and straight edges only. The minimum
+  is on a vertex against a trimmed face, on an edge against an edge, or where
+  an edge passes through a face; every such pair is examined, and the closest
+  points of two edges are solved in exact integer arithmetic where doubles
+  lose accuracy.
+- `round`: a body has a cylinder face or a circular edge. The minimum is then
+  on a vertex against a face, on two edge points, on an edge point against a
+  point inside a face, or on two points inside cylinder faces (the common
+  perpendicular of two skew axes). Each of the last three is a critical point
+  of a smooth distance function; all critical points are found, in closed
+  form or by a root search that drops an interval only when a bound on the
+  derivative proves it holds no root, and each candidate is measured between
+  two real points on the trimmed features. Families of equally near pairs (a
+  pin coaxial with a hole, a pin standing on a plate) are covered by fixed
+  sample points on every arc. Two faces that cross in a closed curve away
+  from every edge (a pin through the middle of a plate) are found by testing
+  points of that curve. This path is solved in doubles.
 
 With `minimumClearanceMm`, every pair with a distance also reports
 `meetsMinimumClearance` (true only for `clear` pairs at or above the value).
 It is absent for `unsupported` and `contact-unresolved` pairs: read absent as
 not proven.
 
-How it works. The minimum distance between two flat-faced boundaries is
-always reached on a vertex against a trimmed face, on an edge against an
-edge, or where an edge passes through a face. The tool examines every such
-pair of the two bodies (bounding boxes only skip pairs that cannot be
-closer), so the result does not depend on a sampling density or on where a
-section was cut. The closest points of two nearly parallel edges are solved
-in exact integer arithmetic. Each distance is the distance between two real
-points of the two bodies. When the boundaries are apart, a ray-parity test of
-one vertex per boundary lump decides whether one body is inside the other.
+When the boundaries are apart, a ray-parity test of one point per boundary
+lump decides whether one body is inside the other.
 
 Limits:
 
-- Flat faces and straight edges only. A body with a cylinder, a fillet, a
-  round hole or a spline face is `unsupported`. For such bodies
-  `plasticity_check_interference` still answers shared volume, and the two
-  face tools answer chosen pairs of planar faces.
+- Planes and circular cylinders, lines and circular arcs only (see
+  `unsupported` above). For other bodies `plasticity_check_interference`
+  still answers shared volume, and the two face tools answer chosen pairs of
+  planar faces.
 - At most 40 million edge pairs per body pair (about 6,000 edges on each).
-  The work runs in the server process: two bodies of 4,800 edges each took
-  2 s.
-- Live-tested on bodies the kernel built from boxes (unions, any rotation).
-  Chamfered, angle-cut and imported bodies are covered by the generated
-  proof only; an imported body whose vertices sit more than 1e-7 mm off
-  their face planes is refused as `face-not-planar`.
+  The work runs in the server process: two flat bodies of 4,800 edges each
+  took 2 s.
 - Gaps below 1e-5 mm are contact: the kernel cannot tell them from touching.
 - All contact pairs of one call go to one `plasticity_check_interference`
   request, with its 10 s limit.
+- Live-tested on bodies the kernel built (box unions, chamfers, cylinders,
+  drilled holes, slots, fillets, any rotation). Imported bodies are covered
+  by the generated proof only; an imported body whose vertices sit more than
+  1e-7 mm off their faces is refused.
 
 Why it is computed here and not by the kernel: Plasticity 26.1.3 exposes no
 distance between two solids to its script side
 (`discovery/tools-2026-11/FINDINGS.md`).
 
-Proof: `discovery/clearance-proof-2026-11/FINDINGS.md`. Generated pairs with
-known gaps against an exact integer reference (`npm run proof:body-clearance`),
-planted defects (`npm run proof:body-clearance-mutants`), and kernel-built
-bodies in a live document (`npm run accept:native-body-clearance`).
+Proof: `discovery/clearance-proof-2026-11/FINDINGS.md`. Flat path: generated
+pairs against an exact integer reference (`npm run proof:body-clearance`),
+planted defects (`npm run proof:body-clearance-mutants`), kernel-built bodies
+(`npm run accept:native-body-clearance`). Round path: generated pairs with
+gaps known from their construction and bracketed by the flat path on polygon
+bodies (`npm run proof:round-clearance`), planted defects
+(`npm run proof:round-clearance-mutants`), kernel-built bodies checked
+against the kernel's own point-to-body distance
+(`npm run accept:native-round-clearance`).
 
 Live acceptance: `npm run accept:native-tools-2026-11`.
 

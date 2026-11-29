@@ -323,17 +323,20 @@ export function measurePreparedRoundClearance(a: PreparedRoundBody, b: PreparedR
       for (const [point, end] of ends(e2)) { const near = nearestOnEdge(e1, point); consider(distance(point, near.point), near.point, point, endFeature(a, e1, near.end), endFeature(b, e2, end), "edge-edge", false); }
       // Points inside both edges: the critical points along an arc of its distance to the line or circle that carries
       // the other edge, each then measured to the other edge itself.
-      const arc = e1.kind === "arc" ? e1 : (e2 as Arc);
-      const other = e1.kind === "arc" ? e2 : e1;
-      const arcIsFirst = e1.kind === "arc";
-      const angles = other.kind === "line" ? arcLineCriticalAngles(arc, other.p, unit(subtract(other.q, other.p)), counts) : arcCircleCriticalAngles(arc, other, counts);
-      for (const angle of angles) {
-        const point = arcPoint(arc, angle);
-        const near = nearestOnEdge(other, point);
-        const arcFeature = endFeature(arcIsFirst ? a : b, arc, undefined);
-        const otherFeature = endFeature(arcIsFirst ? b : a, other, near.end);
-        if (arcIsFirst) consider(distance(point, near.point), point, near.point, arcFeature, otherFeature, "edge-edge", false);
-        else consider(distance(point, near.point), near.point, point, otherFeature, arcFeature, "edge-edge", false);
+      // Two arcs are searched from both sides: where one arc passes close to the axis of the other circle the search
+      // along it is badly conditioned, and the search along the other arc is not.
+      for (const arcIsFirst of e1.kind === "arc" && e2.kind === "arc" ? [true, false] : [e1.kind === "arc"]) {
+        const arc = (arcIsFirst ? e1 : e2) as Arc;
+        const other = arcIsFirst ? e2 : e1;
+        const angles = other.kind === "line" ? arcLineCriticalAngles(arc, other.p, unit(subtract(other.q, other.p)), counts) : arcCircleCriticalAngles(arc, other, counts);
+        for (const angle of angles) {
+          const point = arcPoint(arc, angle);
+          const near = nearestOnEdge(other, point);
+          const arcFeature = endFeature(arcIsFirst ? a : b, arc, undefined);
+          const otherFeature = endFeature(arcIsFirst ? b : a, other, near.end);
+          if (arcIsFirst) consider(distance(point, near.point), point, near.point, arcFeature, otherFeature, "edge-edge", false);
+          else consider(distance(point, near.point), near.point, point, otherFeature, arcFeature, "edge-edge", false);
+        }
       }
     }
   }
@@ -367,9 +370,12 @@ export function measurePreparedRoundClearance(a: PreparedRoundBody, b: PreparedR
     if (boxBoxDistance(f1.min, f1.max, b.min, b.max) >= best) continue;
     for (const f2 of b.faces) {
       if (boxBoxDistance(f1.min, f1.max, f2.min, f2.max) >= best) continue;
-      for (const [p, q] of faceFacePairs(f1, f2)) {
-        const footP = onFace(f1, p); const footQ = onFace(f2, q);
-        if (footP && footQ) consider(distance(p, q), p, q, { type: "face", id: f1.id }, { type: "face", id: f2.id }, "face-face", false);
+      // Each candidate is only a place to look: it is put on the first face, and from there the nearest point of the
+      // second face is taken, so the pair that is measured is a pair of real points whatever the candidate's accuracy.
+      for (const candidate of faceFacePairs(f1, f2)) {
+        const p = footOnFace(f1, candidate);
+        const q = p && footOnFace(f2, p);
+        if (p && q) consider(distance(p, q), p, q, { type: "face", id: f1.id }, { type: "face", id: f2.id }, "face-face", false);
       }
     }
   }
@@ -480,10 +486,11 @@ function nearestOnEdge(edge: Edge, point: Vector3): { point: Vector3; end: 0 | 1
  * 1. Exclusion. An interval is discarded only when |g(mid)| exceeds bound(lo, hi) * width / 2, where bound is at
  *    least max |g'| on the interval: then g cannot reach zero in it. noise is the rounding level of g. What survives
  *    is halved, down to intervals of 1e-5.
- * 2. Each run of surviving neighbours holds a root, a multiple root, or a stretch where g is zero (a family of equally
- *    near pairs). A sign change across the run is bisected to the last bit. A run without one gives the point where
- *    |g| is least. On a stretch of equally near pairs any point will do; where only part of the stretch faces the
- *    other feature, the ends of that feature and the fixed sample points of the arcs supply the pair.
+ * 2. Each run of surviving neighbours holds one or more roots, a multiple root, or a stretch where g is zero (a family
+ *    of equally near pairs). The run is walked in small steps; every sign change is bisected to the last bit, and
+ *    every dip of |g| without a sign change gives its lowest point. On a stretch of equally near pairs any point will
+ *    do; where only part of the stretch faces the other feature, the ends of that feature and the fixed sample points
+ *    of the arcs supply the pair.
  */
 function roots(g: (x: number) => number, bound: (lo: number, hi: number) => number, noise: number, lo: number, hi: number, counts: RoundClearance["counts"]): number[] {
   counts.rootSearches += 1;
@@ -501,32 +508,47 @@ function roots(g: (x: number) => number, bound: (lo: number, hi: number) => numb
     active = next;
   }
   const found: number[] = [];
+  const bisect = (from: number, to: number, gFrom: number): number => {
+    let low = from; let high = to; let gLow = gFrom;
+    for (let step = 0; step < 80 && high - low > ROOT_WIDTH; step += 1) {
+      const middle = (low + high) / 2; const gMiddle = g(middle);
+      counts.rootEvaluations += 1;
+      if ((gMiddle < 0) === (gLow < 0)) { low = middle; gLow = gMiddle; } else high = middle;
+    }
+    return (low + high) / 2;
+  };
+  const leastMagnitude = (from: number, to: number): number => {
+    let low = from; let high = to;
+    for (let step = 0; step < 60 && high - low > ROOT_WIDTH; step += 1) {
+      const third = (high - low) / 3;
+      counts.rootEvaluations += 2;
+      if (Math.abs(g(low + third)) < Math.abs(g(high - third))) high -= third; else low += third;
+    }
+    return (low + high) / 2;
+  };
   for (let index = 0; index < active.length;) {
     const from = active[index]![0];
     let to = active[index]![1];
     index += 1;
     while (index < active.length && active[index]![0] <= to) { to = active[index]![1]; index += 1; }
-    let low = from; let high = to;
-    let gLow = g(low); const gHigh = g(high);
-    counts.rootEvaluations += 2;
-    if (gLow === 0) found.push(low);
-    if (gHigh === 0) found.push(high);
-    if (gLow * gHigh < 0) {
-      for (let step = 0; step < 80 && high - low > ROOT_WIDTH; step += 1) {
-        const middle = (low + high) / 2; const gMiddle = g(middle);
-        counts.rootEvaluations += 1;
-        if ((gMiddle < 0) === (gLow < 0)) { low = middle; gLow = gMiddle; } else high = middle;
-      }
-      found.push((low + high) / 2);
-    } else {
-      // No sign change: a root of even order, or none. The point of least |g| by ternary search.
-      for (let step = 0; step < 60 && high - low > ROOT_WIDTH; step += 1) {
-        const third = (high - low) / 3;
-        counts.rootEvaluations += 2;
-        if (Math.abs(g(low + third)) < Math.abs(g(high - third))) high -= third; else low += third;
-      }
-      found.push((low + high) / 2);
+    // A run can hold several roots (where the bound is poor it stays wide). It is walked in small steps: each sign
+    // change is bisected, and each dip of |g| that does not change sign gives its lowest point.
+    const steps = Math.min(1024, Math.max(8, Math.ceil((to - from) / ROOT_RUN_WIDTH) * 4));
+    const values: number[] = [];
+    for (let step = 0; step <= steps; step += 1) values.push(g(from + ((to - from) * step) / steps));
+    counts.rootEvaluations += steps + 1;
+    const at = (step: number): number => from + ((to - from) * step) / steps;
+    let signChanges = 0;
+    for (let step = 0; step < steps; step += 1) {
+      if (values[step] === 0) found.push(at(step));
+      if (values[step]! * values[step + 1]! < 0) { found.push(bisect(at(step), at(step + 1), values[step]!)); signChanges += 1; }
     }
+    if (values[steps] === 0) found.push(at(steps));
+    for (let step = 1; step < steps; step += 1) {
+      const here = Math.abs(values[step]!);
+      if (here <= Math.abs(values[step - 1]!) && here <= Math.abs(values[step + 1]!) && values[step - 1]! * values[step + 1]! > 0) found.push(leastMagnitude(at(step - 1), at(step + 1)));
+    }
+    if (signChanges === 0) found.push(leastMagnitude(from, to));
   }
   return found;
 }
@@ -623,9 +645,9 @@ function edgeFaceCriticalPoints(edge: Edge, face: Face, counts: RoundClearance["
   return out;
 }
 
-/** Point pairs on the surfaces of two faces that can be nearest inside both: see the head of the file. */
-function faceFacePairs(f1: Face, f2: Face): Array<[Vector3, Vector3]> {
-  const out: Array<[Vector3, Vector3]> = [];
+/** Points on or near the first face where a pair inside both faces can be nearest or the faces can cross: see the head of the file. */
+function faceFacePairs(f1: Face, f2: Face): Vector3[] {
+  const out: Vector3[] = [];
   if (f1.kind === "plane" && f2.kind === "plane") return out;
   if (f1.kind === "cylinder" && f2.kind === "cylinder") {
     const n = cross(f1.axis, f2.axis);
@@ -638,7 +660,7 @@ function faceFacePairs(f1: Face, f2: Face): Array<[Vector3, Vector3]> {
     const p1 = add(f1.origin, scale(f1.axis, s)); const p2 = add(f2.origin, scale(f2.axis, t));
     const gap = distance(p1, p2);
     const across = gap > 1e-9 * (f1.radius + f2.radius) ? scale(subtract(p2, p1), 1 / gap) : scale(n, 1 / sine);
-    for (const s1 of [1, -1]) for (const s2 of [1, -1]) out.push([add(p1, scale(across, s1 * f1.radius)), add(p2, scale(across, s2 * f2.radius))]);
+    for (const side of [1, -1]) out.push(add(p1, scale(across, side * f1.radius)));
     // Where the two cylinders cross: on the rulings of the first that pass nearest to, and farthest from, the second axis.
     const normal = scale(n, 1 / sine);
     const A = dot(w, normal); const B = f1.radius * dot(f1.e1, normal); const C = f1.radius * dot(f1.e2, normal);
@@ -652,7 +674,7 @@ function faceFacePairs(f1: Face, f2: Face): Array<[Vector3, Vector3]> {
       const a2 = dot(dp, dp); const bb = dot(xp, dp); const cc = dot(xp, xp) - f2.radius * f2.radius;
       const discriminant = bb * bb - a2 * cc;
       if (discriminant < 0) continue;
-      for (const h of [(-bb - Math.sqrt(discriminant)) / a2, (-bb + Math.sqrt(discriminant)) / a2]) { const point = add(base, scale(f1.axis, h)); out.push([point, point]); }
+      for (const h of [(-bb - Math.sqrt(discriminant)) / a2, (-bb + Math.sqrt(discriminant)) / a2]) out.push(add(base, scale(f1.axis, h)));
     }
     return out;
   }
@@ -664,7 +686,7 @@ function faceFacePairs(f1: Face, f2: Face): Array<[Vector3, Vector3]> {
   for (let index = 0; index < 8; index += 1) {
     const base = cylinderPoint(cylinder, (index + 0.25) * (TWO_PI / 8), 0);
     const point = subtract(base, scale(cylinder.axis, dot(subtract(base, plane.origin), plane.normal) / along));
-    out.push([point, point]);
+    out.push(point);
   }
   return out;
 }
