@@ -411,14 +411,14 @@ function insideSolid(body: PreparedClearanceBody, point: Vector3, counts: Polyhe
   throw new UnsupportedClearanceBody("containment-undecided", `${body.label}: no ray decided whether a point lies inside`);
 }
 
-interface SegmentClosest { distanceSquared: number; first: Vector3; second: Vector3; s: number; t: number }
+export interface SegmentClosest { distanceSquared: number; first: Vector3; second: Vector3; s: number; t: number }
 
 /**
  * Closest points of two segments. The minimum lies at an end of one segment or where both parameters are interior.
  * The four end cases are point-to-segment projections. The interior case is the common perpendicular of the two
  * lines; for nearly parallel lines it is solved in exact integer arithmetic when it could beat limitSquared.
  */
-function closestSegmentPoints(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3, limitSquared: number, counts: PolyhedronClearance["counts"]): SegmentClosest {
+export function closestSegmentPoints(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3, limitSquared: number, counts: { exactEdgePairSolves: number }): SegmentClosest {
   const d1 = subtract(q1, p1);
   const d2 = subtract(q2, p2);
   const r = subtract(p1, p2);
@@ -463,7 +463,7 @@ function closestSegmentPoints(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3
 }
 
 /** The interior closest pair of two segments in exact arithmetic on the doubles, or null when it does not exist. */
-function exactInteriorClosest(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3): { s: number; t: number; distanceSquared: number } | null {
+export function exactInteriorClosest(p1: Vector3, q1: Vector3, p2: Vector3, q2: Vector3): { s: number; t: number; distanceSquared: number } | null {
   const { integers, exponent } = toCommonIntegers([...p1, ...q1, ...p2, ...q2]);
   const at = (index: number): bigint => integers[index]!;
   const d1 = [at(3) - at(0), at(4) - at(1), at(5) - at(2)];
